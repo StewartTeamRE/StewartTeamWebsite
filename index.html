@@ -394,7 +394,7 @@ $('#ctForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();t
 /* ---------- communities + team ---------- */
 $('#comms').innerHTML=towns.map((c,i)=>`<a class="cm" href="#communities">${scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`).join('');
 $('#more').innerHTML='<span class="mut">More communities:</span>'+moreTowns.map(c=>`<a href="#communities">${esc(c)}</a>`).join('');
-const team=[['Kevin Stewart','Broker & Team Leader','(248) 759-5474','img/kevin.jpg'],['Molly Winget','Senior Sales Partner','(248) 759-5474',''],['Brody Parker','Sales Partner','(248) 759-5474','img/brody.jpg'],['Summar Elia','Sales Partner','(248) 872-8095',''],['Adriana Dostine','Director of Operations','(248) 759-5474','img/adriana.jpg']];
+const team=[['Kevin Stewart','Broker & Team Leader','(248) 759-5474','img/kevin.jpg'],['Molly Winget','Senior Sales Partner','(248) 759-5474','img/molly.jpg'],['Brody Parker','Sales Partner','(248) 759-5474','img/brody.jpg'],['Summar Elia','Sales Partner','(248) 872-8095','img/summar.jpg'],['Adriana Dostine','Director of Operations','(248) 759-5474','img/adriana.jpg']];
 $('#teamGrid').innerHTML=team.map(([n,r,p,img])=>`<article class="pp"><div class="ph2">${img?`<img src="${img}" alt="${esc(n)}" loading="lazy" width="640" height="800">`:`<span class="av" aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</span>`}</div><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p><p><a href="tel:${p.replace(/\D/g,'')}">${p}</a></p></article>`).join('');
 
 /* nav highlight */
