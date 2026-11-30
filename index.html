@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stewart Team Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Public+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet luxury in the HAUS manner: dark, spacious, editorial
+   IDEA a builder's portfolio book: full-bleed photo plates, huge thin capitals laid over them
+   PICTURE dusk scene of a Rochester home; every listing, community and development gets its own drawn plate
+   COLOUR near-black plum ground #1b161d, cream ink #fbf5e7, lavender #a87cb7 accent, plum #4f3b56 fields, one light band #fafafa
+   TYPE Aboreto (display, all caps by nature) + Public Sans 300
+   LAYOUT label row, title left / intro right, photo plate below with the second headline overlapping it; phone stacks */
+@import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Public+Sans:wght@300;400;500&display=swap');
+:root{color-scheme:dark;--bg:#1b161d;--bg2:#231d26;--ink:#fbf5e7;--mut:#bfb2c4;--plum:#4f3b56;--lav:#a87cb7;--line:#3a3040;--card:#231d26;--lt:#fafafa;--ltink:#28282a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 'Public Sans',system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip}
+h1,h2,h3{font-family:Aboreto,Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.05em;text-wrap:balance;margin:0;text-transform:uppercase}
+h2{font-size:clamp(36px,5.2vw,64px)}
+h3{font-size:clamp(22px,2.2vw,29px)}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.mut{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:300 17px 'Public Sans',sans-serif;letter-spacing:-.02em;cursor:pointer;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn.fill:hover{background:var(--lav);border-color:var(--lav)}
+.btn.ghost{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+input,select,textarea{font:300 16px 'Public Sans',sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #5a4d60;border-radius:0;min-height:46px;padding:10px 2px;width:100%}
+select option{background:var(--bg2)}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--lav);outline:none}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:2px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
+.logo{text-decoration:none;line-height:1}
+.logo b{display:block;font:400 28px Aboreto,serif;letter-spacing:-.04em;color:var(--ink)}
+.logo span{font-size:12px;color:var(--mut)}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 11px;font-size:16px;opacity:.85}
+nav a:hover,nav a.on{opacity:1;color:var(--lav)}
+.call{white-space:nowrap;min-height:44px}
+.hero{padding-top:clamp(28px,4vw,48px)}
+.svc{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 max(5vw,16px) clamp(32px,5vw,64px);max-width:1340px;margin:0 auto;font:400 15px Aboreto,serif;letter-spacing:.02em;color:var(--mut)}
+.svc a{text-decoration:none}.svc a:hover{color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:end;padding:0 max(5vw,16px);max-width:1340px;margin:0 auto}
+.hero h1{font-size:clamp(46px,8vw,104px)}
+.intro p{font-size:17px;color:var(--mut);max-width:36ch}
+.plateHero{position:relative;margin-top:clamp(28px,4vw,48px);height:min(72svh,720px);min-height:440px;overflow:hidden}
+.plateHero>svg{position:absolute;inset:0;width:100%;height:100%}
+.plateHero h2{position:absolute;right:max(5vw,16px);top:clamp(24px,5vw,64px);font-size:clamp(40px,7vw,96px);text-align:right;max-width:9ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.search{position:absolute;left:50%;bottom:clamp(16px,3vw,40px);transform:translateX(-50%);width:min(1240px,calc(100% - 2*max(5vw,16px)));background:rgba(27,22,29,.88);backdrop-filter:blur(10px);padding:18px 20px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:18px;align-items:end;border:1px solid var(--line)}
+.marq{border-block:1px solid var(--line);padding:22px max(5vw,16px);font:400 clamp(20px,2.6vw,32px) Aboreto,serif;letter-spacing:-.03em;display:flex;justify-content:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap;color:var(--mut)}
+.marq i{font-style:normal;color:var(--lav)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:300 16px 'Public Sans',sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.lc{background:none;border:0;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:flex;flex-direction:column;letter-spacing:inherit}
+.lc:hover .ph{transform:scale(1.04)}
+.pw{overflow:hidden;aspect-ratio:4/3;position:relative}
+.ph{width:100%;height:100%;transition:transform .7s}
+.tag{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--ink);font-size:13px;padding:4px 10px}
+.lc .b{padding:16px 0 0;border-bottom:1px solid var(--line);padding-bottom:16px}
+.pr{font:400 26px Aboreto,serif;letter-spacing:-.04em;white-space:nowrap}
+.lc .meta{font-size:15px;color:var(--mut)}
+.empty{grid-column:1/-1;padding:48px;text-align:center;border:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.plate{aspect-ratio:4/5;overflow:hidden}
+.plate svg{width:100%;height:100%}
+.pts{display:grid;gap:0;margin:32px 0}
+.pts div{border-top:1px solid var(--line);padding:16px 0}
+.pts b{font-weight:400;display:block}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.form .full{grid-column:1/-1}
+.light{background:var(--lt);color:var(--ltink)}
+.light .mut,.light .note,.light label{color:#5d5560}
+.light .btn{border-color:var(--ltink);color:var(--ltink)}
+.light .btn:hover{background:var(--ltink);color:var(--lt)}
+.light input,.light select,.light textarea{color:var(--ltink);border-bottom-color:#b9b1bd}
+.light select option{background:#fff}
+.dark{background:var(--plum)}
+.dark .mut,.dark .note{color:#e0d1e6}
+.devs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.dev .pw{aspect-ratio:16/10}
+.dev div.b{padding:20px 0}
+.comms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:36px}
+.cm{position:relative;aspect-ratio:3/4;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;align-items:end;padding:16px;font:400 20px/1 Aboreto,serif;letter-spacing:-.04em}
+.cm svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;transition:transform .7s;filter:brightness(.72)}
+.cm span{position:relative;z-index:1}
+.cm:hover svg{transform:scale(1.05)}
+.more{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:16px}
+.more a{color:var(--mut);text-decoration:none}.more a:hover{color:var(--ink)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.pp{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;align-items:center;border-top:1px solid #d8d2da;padding-top:20px}
+.av{width:88px;height:88px;border-radius:50%;background:#ece6ef;display:grid;place-items:center;font:400 28px Aboreto,serif;color:var(--plum)}
+.pp h3{font-size:22px}
+.pp p{font-size:15px}
+.quote{font:400 clamp(26px,3.4vw,42px)/1.15 Aboreto,serif;letter-spacing:-.04em;text-transform:uppercase}
+.revs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.revs span{border:1px solid #8a7093;padding:8px 14px;font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.info p{margin-top:14px}
+.info b{font-weight:400;color:var(--lav)}
+footer{background:#0f0c10;color:#d9cfdd;padding:56px max(5vw,16px) 28px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;max-width:1240px;margin:0 auto}
+footer a{text-decoration:none;display:block;padding:4px 0;color:#d9cfdd}
+footer a:hover{color:#fff}
+footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav)}
+.legal{max-width:1240px;margin:40px auto 0;padding-top:18px;border-top:1px solid #2e2632;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ov{position:fixed;inset:0;background:rgba(10,6,12,.7);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.md{background:var(--bg);border:1px solid var(--line);max-width:920px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.md .pw{aspect-ratio:auto;min-height:340px}
+.md .b{padding:24px;display:grid;gap:12px;align-content:start}
+.x{justify-self:end;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--ink);width:44px;height:44px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:12px 0;text-align:center;font-size:14px;color:var(--mut)}
+.facts b{display:block;font:400 24px Aboreto,serif;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 18px;max-width:min(520px,calc(100% - 32px));z-index:60;display:none;font-size:15px}
+.toast.show{display:block}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comms{grid-template-columns:repeat(3,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.intro,.split,.contact,.devs,.md{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:1fr 1fr}.split .plate{order:-1;aspect-ratio:4/3}nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}.call{display:none}
+.plateHero{height:auto;min-height:0;display:flex;flex-direction:column}.plateHero>svg{position:relative;height:320px}.plateHero h2{top:20px}.search{position:relative;left:auto;bottom:auto;transform:none;width:auto;margin:0 max(5vw,16px);grid-template-columns:1fr 1fr;background:var(--bg2)}.search .go{grid-column:1/-1}}
+@media(max-width:520px){.grid,.team{grid-template-columns:minmax(0,1fr)}.comms{grid-template-columns:1fr 1fr}.form{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}.svc{justify-content:flex-start;gap:8px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph,.cm svg{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <a class="logo" href="#top"><b>Stewart Team</b><span>Real Estate Partners</span></a>
+  <nav id="nav">
+    <a href="#buy">Buy</a><a href="#sell">Sell</a><a href="#new">New Construction</a><a href="#communities">Communities</a><a href="#team">About</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn call" href="tel:2487595474">(248) 759-5474</a>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="svc"><a href="#buy">Buy</a><a href="#sell">Sell</a><a href="#new">Build</a><a href="#communities">Relocate</a></div>
+  <div class="intro">
+    <h1>Find your home in Greater Rochester</h1>
+    <p>Buying, selling or building, our team has guided families through Rochester, Rochester Hills, Oakland Township and the surrounding communities for over 18 years.</p>
+  </div>
+  <div class="plateHero">
+    <svg id="heroArt" aria-hidden="true"></svg>
+    <h2>Rooted in Rochester</h2>
+    <form class="search" id="heroSearch">
+      <div><label for="hsArea">City or area</label><select id="hsArea"></select></div>
+      <div><label for="hsMax">Max price</label><select id="hsMax"></select></div>
+      <div><label for="hsBeds">Beds</label><select id="hsBeds"></select></div>
+      <button class="btn fill go" type="submit">Search homes</button>
+    </form>
+  </div>
+</section>
+<div class="marq"><span>Buy</span><i>·</i><span>Sell</span><i>·</i><span>Build</span><i>·</i><span>Belong</span></div>
+
+<section class="band" id="buy"><div class="wrap">
+  <div class="head">
+    <div><h2>Homes for sale</h2><p class="mut" style="margin-top:8px">Updated around the clock from the MLS.</p></div>
+    <div class="tabs" role="group" aria-label="Listing set">
+      <button type="button" data-set="all" aria-pressed="true">Greater Rochester</button>
+      <button type="button" data-set="ours" aria-pressed="false">Our listings</button>
+    </div>
+  </div>
+  <div class="filters">
+    <div><label for="fArea">City</label><select id="fArea"></select></div>
+    <div><label for="fType">Type</label><select id="fType"><option value="">Any type</option><option>House</option><option>Condo</option><option>Land</option></select></div>
+    <div><label for="fMax">Max price</label><select id="fMax"></select></div>
+    <div><label for="fBeds">Beds</label><select id="fBeds"></select></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note" style="margin-top:18px">Sample listings for this preview. On the live site this grid is fed by the Realcomp IDX feed, and anyone who saves a home or asks for a showing lands in the team CRM.</p>
+</div></section>
+
+<section class="band light" id="sell"><div class="wrap split">
+  <div>
+    <h2>Thinking of selling? Start with what your home is worth.</h2>
+    <p class="mut" style="margin-top:14px">Tell us about your home and an agent will send a custom market analysis, built from recent sales on your street, not an online estimate.</p>
+    <div class="pts">
+      <div><b>Professional photography on every listing.</b> <span class="mut">Your home is shown the way buyers will remember it.</span></div>
+      <div><b>Marketing that reaches your neighbors.</b> <span class="mut">Social, print and our local network work together.</span></div>
+      <div><b>An operations team behind every deal.</b> <span class="mut">Documents, deadlines and vendors are handled so you are never chasing anyone.</span></div>
+    </div>
+    <form class="form" id="valForm">
+      <div class="full"><label for="vAddr">Property address</label><input id="vAddr" required autocomplete="street-address" placeholder="Street, city"></div>
+      <div><label for="vName">Name</label><input id="vName" required autocomplete="name"></div>
+      <div><label for="vPhone">Phone</label><input id="vPhone" type="tel" autocomplete="tel"></div>
+      <div><label for="vEmail">Email</label><input id="vEmail" type="email" required autocomplete="email"></div>
+      <div><label for="vWhen">Planning to sell</label><select id="vWhen"><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just curious</option></select></div>
+      <div class="full"><button class="btn" type="submit">Get my home value</button></div>
+    </form>
+  </div>
+  <div class="plate" id="sellArt"></div>
+</div></section>
+
+<section class="band dark" id="new"><div class="wrap">
+  <div class="split" style="align-items:end">
+    <div><h2>New construction with HAUS Custom Homes</h2></div>
+    <p class="mut">We are the real estate team for HAUS Custom Homes, from finding the lot to the day you get your keys, and the lead sales team for Pine Knoll and Sanctuary at River's Edge.</p>
+  </div>
+  <div class="devs">
+    <article class="dev"><div class="pw" id="dev1"></div><div class="b"><h3>Pine Knoll</h3><p class="mut" style="margin:6px 0 14px">New homes community</p><a class="btn ghost" href="#contact">Ask about available homes</a></div></article>
+    <article class="dev"><div class="pw" id="dev2"></div><div class="b"><h3>Sanctuary at River's Edge</h3><p class="mut" style="margin:6px 0 14px">New homes community</p><a class="btn ghost" href="#contact">Ask about available homes</a></div></article>
+  </div>
+  <p style="margin-top:28px"><a class="btn" href="https://www.hauscustomhomes.com">Build with HAUS Custom Homes</a></p>
+</div></section>
+
+<section class="band" id="communities"><div class="wrap">
+  <h2>Explore our neighborhoods</h2>
+  <p class="mut" style="margin-top:10px;max-width:60ch">Schools, downtowns, parks and what homes are selling for, community by community.</p>
+  <div class="comms" id="comms"></div>
+  <div class="more" id="more"></div>
+</div></section>
+
+<section class="band light" id="team"><div class="wrap">
+  <h2>Meet the team</h2>
+  <p class="mut" style="margin-top:10px">Based in downtown Rochester at 405 S Main Street.</p>
+  <div class="team" id="teamGrid"></div>
+</div></section>
+
+<section class="band dark"><div class="wrap split">
+  <div><p class="quote">What our clients say</p><p class="mut" style="margin-top:14px">Reviews from buyers and sellers we've helped across Oakland and Macomb County.</p></div>
+  <div><div class="revs"><span>Chris Atallah</span><span>Jacob Fulton</span><span>Molly Sprouse</span><span>Brian Bjorklund</span></div>
+  <p class="note" style="margin-top:14px">Your existing reviews move over from the current site, with their full text, when the site goes live.</p></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div class="info">
+    <h2>Get in touch</h2>
+    <p class="mut">Call for a listing consultation or a private showing, or send a note and the right agent will reach out.</p>
+    <p><b>Office</b><br>405 S Main St, Rochester, MI 48307</p>
+    <p><b>Phone</b><br><a href="tel:2487595474">(248) 759-5474</a></p>
+    <p><b>Email</b><br><a href="mailto:kevin@stewartteam.com">kevin@stewartteam.com</a></p>
+  </div>
+  <form class="form" id="ctForm" style="margin-top:0">
+    <div><label for="cName">Name</label><input id="cName" required autocomplete="name"></div>
+    <div><label for="cPhone">Phone</label><input id="cPhone" type="tel" autocomplete="tel"></div>
+    <div class="full"><label for="cEmail">Email</label><input id="cEmail" type="email" required autocomplete="email"></div>
+    <div class="full"><label for="cHelp">I'm looking to</label><select id="cHelp"><option>Buy a home</option><option>Sell my home</option><option>Buy and sell</option><option>Build new</option><option>Something else</option></select></div>
+    <div class="full"><label for="cMsg">Message</label><textarea id="cMsg"></textarea></div>
+    <div class="full"><button class="btn fill" type="submit">Send message</button></div>
+  </form>
+</div></section>
+
+<footer>
+  <div class="ft">
+    <div><b style="font:600 28px Cormorant,serif;color:#fff">Stewart Team</b><p style="margin-top:8px;font-size:15px">Real Estate Partners<br>405 S Main St, Rochester, MI 48307<br>(248) 759-5474</p></div>
+    <div><h4>Buy &amp; sell</h4><a href="#buy">Search homes</a><a href="#sell">Home valuation</a><a href="#sell">Why list with us</a><a href="#new">New construction</a></div>
+    <div><h4>About</h4><a href="#team">Team</a><a href="#communities">Communities</a><a href="#contact">Contact</a><a href="#contact">Blog</a></div>
+    <div><h4>Follow</h4><a href="https://www.instagram.com/stewartteamrealestatepartners/">Instagram</a><a href="https://www.facebook.com/">Facebook</a><a href="https://www.zillow.com/">Zillow</a></div>
+  </div>
+  <div class="legal"><span>© Stewart Team Real Estate Partners 2026. All rights reserved.</span><span>Privacy policy · Equal Housing Opportunity</span></div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdTitle"><div class="md" id="md"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-US');
+
+/* ---------- drawn "photos" ---------- */
+const rnd=seed=>{let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647};
+const skies=[['#4f3b56','#c99ac9','#f6d3b8'],['#6e8fb8','#bcd3ea','#f3e8df'],['#3c2c4a','#8e6aa3','#f0b48e'],['#7fa6c9','#d7e6f2','#fbf3ea']];
+const sidings=['#efe9e2','#d9d2c9','#8a8f98','#5b4e62','#e7dccb','#b9a99a','#f4f1ec','#6d7b74'];
+const roofs=['#3a3340','#4a4048','#2f3337','#5a4a42'];
+function scene(seed,o={}){
+  const r=rnd(seed*97+13),id='g'+seed+(o.k||''),sk=skies[o.sky??Math.floor(r()*4)],dusk=sk[0]==='#4f3b56'||sk[0]==='#3c2c4a';
+  const W=800,H=600,gy=470;
+  const side=sidings[Math.floor(r()*sidings.length)],roof=roofs[Math.floor(r()*roofs.length)];
+  const kind=o.kind||['colonial','ranch','modern'][Math.floor(r()*3)];
+  const win=dusk?'#f3c56b':'#9fb3c4',wx=dusk?'url(#w'+id+')':'#a9bccb';
+  let t=[];
+  for(let i=0;i<7;i++){const x=i*130-40+r()*40,h=150+r()*110;t.push(`<ellipse cx="${x}" cy="${gy-h/2+20}" rx="${70+r()*30}" ry="${h/2}" fill="${dusk?'#2d2234':'#5f7a5c'}" opacity="${.55+r()*.25}"/>`)}
+  let house='';
+  if(kind==='colonial'){
+    house=`<rect x="230" y="250" width="340" height="220" fill="${side}"/><rect x="230" y="250" width="340" height="12" fill="#000" opacity=".12"/>
+    <polygon points="210,256 400,150 590,256" fill="${roof}"/><polygon points="400,150 590,256 560,256" fill="#000" opacity=".2"/>
+    <rect x="510" y="140" width="28" height="70" fill="#7a5a52"/>
+    ${[260,330,450,520].map(x=>`<rect x="${x}" y="285" width="34" height="50" fill="${wx}"/><rect x="${x-6}" y="285" width="6" height="50" fill="${roof}"/><rect x="${x+34}" y="285" width="6" height="50" fill="${roof}"/>`).join('')}
+    ${[260,330,450,520].map(x=>`<rect x="${x}" y="380" width="34" height="50" fill="${wx}"/>`).join('')}
+    <rect x="380" y="378" width="40" height="92" fill="${roof}"/><rect x="384" y="382" width="14" height="30" fill="${win}" opacity=".7"/>
+    <polygon points="360,372 400,345 440,372" fill="${roof}"/>`;
+  }else if(kind==='ranch'){
+    house=`<rect x="150" y="330" width="500" height="140" fill="${side}"/><polygon points="120,336 260,250 540,250 680,336" fill="${roof}"/><polygon points="540,250 680,336 640,336" fill="#000" opacity=".2"/>
+    <rect x="470" y="370" width="150" height="100" fill="${dusk?'#3a3040':'#cfd4d8'}"/>${[0,1,2,3].map(i=>`<rect x="470" y="${380+i*22}" width="150" height="2" fill="#000" opacity=".15"/>`).join('')}
+    ${[190,260,350].map(x=>`<rect x="${x}" y="365" width="46" height="46" fill="${wx}"/>`).join('')}
+    <rect x="410" y="372" width="38" height="98" fill="${roof}"/>`;
+  }else{
+    house=`<rect x="200" y="300" width="250" height="170" fill="${side}"/><rect x="430" y="220" width="200" height="250" fill="${sidings[(sidings.indexOf(side)+3)%8]}"/>
+    <rect x="190" y="288" width="270" height="14" fill="${roof}"/><rect x="420" y="208" width="220" height="14" fill="${roof}"/>
+    <rect x="460" y="250" width="140" height="80" fill="${wx}"/><rect x="460" y="360" width="140" height="80" fill="${wx}"/><rect x="530" y="250" width="3" height="190" fill="${roof}"/>
+    <rect x="230" y="330" width="110" height="70" fill="${wx}"/><rect x="370" y="360" width="40" height="110" fill="${roof}"/>`;
+  }
+  const front=Array.from({length:4},(_,i)=>{const x=[90,700,40,760][i],h=120+r()*80;return `<rect x="${x-5}" y="${gy-30}" width="10" height="40" fill="#3b2c2a"/><ellipse cx="${x}" cy="${gy-30-h/2}" rx="${45+r()*15}" ry="${h/2}" fill="${dusk?'#241b2b':'#4f6b4c'}"/>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" class="ph" aria-hidden="true">
+  <defs><linearGradient id="s${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset=".6" stop-color="${sk[1]}"/><stop offset="1" stop-color="${sk[2]}"/></linearGradient>
+  <linearGradient id="w${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#e9a94f"/></linearGradient>
+  <linearGradient id="l${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dusk?'#3b4a35':'#7d9a62'}"/><stop offset="1" stop-color="${dusk?'#232b20':'#5d7a47'}"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#s${id})"/>${dusk?`<circle cx="${560+r()*160}" cy="${90+r()*60}" r="3" fill="#fff" opacity=".8"/><circle cx="${120+r()*200}" cy="${70+r()*50}" r="2" fill="#fff" opacity=".7"/>`:''}
+  ${t.join('')}<rect y="${gy}" width="${W}" height="${H-gy}" fill="url(#l${id})"/>
+  <ellipse cx="400" cy="${gy+6}" rx="300" ry="14" fill="#000" opacity=".18"/>${house}
+  <polygon points="380,${gy} 420,${gy} 470,${H} 330,${H}" fill="${dusk?'#5b5160':'#cfc8bd'}"/>${front}</svg>`;
+}
+$('#heroArt').outerHTML=scene(4,{kind:'colonial',sky:2,k:'h'}).replace('class="ph"','id="heroArt"');
+$('#sellArt').innerHTML=scene(21,{kind:'modern',sky:2,k:'s'});
+$('#dev1').innerHTML=scene(33,{kind:'modern',sky:1,k:'d1'});
+$('#dev2').innerHTML=scene(48,{kind:'colonial',sky:3,k:'d2'});
+
+/* ---------- data ---------- */
+const towns=['Rochester','Rochester Hills','Oakland Twp','Shelby Township','Washington Twp','Lake Orion','Plymouth','Livonia','Northville','Canton'];
+const moreTowns=['Armada','Auburn Hills','Berkley','Birmingham','Bloomfield Hills','Clarkston','Troy','Utica','Sterling Heights','Macomb'];
+const L=[
+ {id:1,st:'Walnut Blvd',city:'Rochester',p:529900,bd:4,ba:2.5,sf:2410,t:'House',ours:1,k:'colonial'},
+ {id:2,st:'Parkdale Ave',city:'Rochester',p:389000,bd:3,ba:2,sf:1680,t:'House',ours:0,k:'ranch'},
+ {id:3,st:'Stoney Creek Ct',city:'Oakland Twp',p:874500,bd:5,ba:4.5,sf:4120,t:'House',ours:1,k:'modern'},
+ {id:4,st:'Crooks Rd',city:'Rochester Hills',p:279900,bd:2,ba:2,sf:1290,t:'Condo',ours:0,k:'modern'},
+ {id:5,st:'Brewster Rd',city:'Rochester Hills',p:615000,bd:4,ba:3.5,sf:3050,t:'House',ours:1,k:'colonial'},
+ {id:6,st:'Romeo Plank Rd',city:'Washington Twp',p:459900,bd:4,ba:2.5,sf:2560,t:'House',ours:0,k:'ranch'},
+ {id:7,st:'Indianwood Rd',city:'Lake Orion',p:199000,bd:0,ba:0,sf:0,ac:2.4,t:'Land',ours:0,k:'land'},
+ {id:8,st:'Hamlin Rd',city:'Shelby Township',p:349900,bd:3,ba:2,sf:1840,t:'House',ours:0,k:'ranch'},
+ {id:9,st:'Main St',city:'Rochester',p:449000,bd:2,ba:2.5,sf:1720,t:'Condo',ours:1,k:'modern'},
+ {id:10,st:'Orion Rd',city:'Oakland Twp',p:725000,bd:4,ba:3.5,sf:3480,t:'House',ours:0,k:'colonial'},
+ {id:11,st:'Gunn Rd',city:'Oakland Twp',p:325000,bd:0,ba:0,sf:0,ac:5.1,t:'Land',ours:1,k:'land'},
+ {id:12,st:'Northville Rd',city:'Northville',p:569000,bd:4,ba:3,sf:2780,t:'House',ours:0,k:'colonial'}
+];
+const opt=(a,blank)=>`<option value="">${blank}</option>`+a.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+const prices=[[300000,'$300k'],[400000,'$400k'],[500000,'$500k'],[700000,'$700k'],[1000000,'$1M']];
+const beds=[[1,'1+'],[2,'2+'],[3,'3+'],[4,'4+'],[5,'5+']];
+const cities=[...new Set([...towns,...L.map(x=>x.city)])].map(c=>[c,c]);
+$('#hsArea').innerHTML=$('#fArea').innerHTML=opt(cities,'Any city');
+$('#hsMax').innerHTML=$('#fMax').innerHTML=opt(prices,'No max');
+$('#hsBeds').innerHTML=$('#fBeds').innerHTML=opt(beds,'Any');
+
+let set='all';
+function landArt(seed){return scene(seed,{kind:'modern',k:'x'}).replace(/<rect x="(200|430|190|420|460|230|370|530)"[^>]*\/>/g,'')}
+const art=x=>x.k==='land'?landArt(x.id*7):scene(x.id*7,{kind:x.k,k:'c'});
+function render(){
+  const a=$('#fArea').value,ty=$('#fType').value,mx=+$('#fMax').value||Infinity,b=+$('#fBeds').value||0;
+  const rows=L.filter(x=>(set==='all'||x.ours)&&(!a||x.city===a)&&(!ty||x.t===ty)&&x.p<=mx&&(x.t==='Land'||x.bd>=b));
+  $('#grid').innerHTML=rows.length?rows.map(x=>`<button class="lc" type="button" data-id="${x.id}">
+   <div class="pw">${art(x)}${x.ours?'<span class="tag">Stewart Team listing</span>':''}</div>
+   <div class="b"><div class="pr">${money(x.p)}</div><div>${esc(x.st)}, ${esc(x.city)}</div>
+   <div class="meta">${x.t==='Land'?x.ac+' acres · vacant land':`${x.bd} bd · ${x.ba} ba · ${x.sf.toLocaleString()} sq ft`}</div></div></button>`).join('')
+   :`<div class="empty"><p>No homes match those filters yet.</p><p class="note" style="margin-top:6px">Save this search and we'll send new matches the day they list.</p><button class="btn" type="button" id="saveSearch" style="margin-top:14px">Save this search</button></div>`;
+}
+render();
+document.querySelectorAll('.tabs button').forEach(bt=>bt.addEventListener('click',()=>{set=bt.dataset.set;document.querySelectorAll('.tabs button').forEach(z=>z.setAttribute('aria-pressed',z===bt));render()}));
+['#fArea','#fType','#fMax','#fBeds'].forEach(s=>$(s).addEventListener('change',render));
+$('#heroSearch').addEventListener('submit',e=>{e.preventDefault();$('#fArea').value=$('#hsArea').value;$('#fMax').value=$('#hsMax').value;$('#fBeds').value=$('#hsBeds').value;render();$('#buy').scrollIntoView()});
+
+/* ---------- listing detail + lead capture ---------- */
+const ov=$('#ov');
+function openL(id){
+  const x=L.find(z=>z.id===id);if(!x)return;
+  $('#md').innerHTML=`<div class="pw">${art(x)}</div><div class="b"><button class="x" type="button" aria-label="Close" id="cl">×</button>
+  <div class="pr" style="font-size:32px">${money(x.p)}</div><h3 id="mdTitle">${esc(x.st)}, ${esc(x.city)}, MI</h3>
+  ${x.t==='Land'?`<p class="mut">${x.ac} acres of vacant land. Talk to us about building with HAUS Custom Homes.</p>`:`<div class="facts"><div><b>${x.bd}</b>beds</div><div><b>${x.ba}</b>baths</div><div><b>${x.sf.toLocaleString()}</b>sq ft</div></div>`}
+  <form class="form" id="leadForm" style="margin-top:4px">
+   <div class="full"><label for="lName">Name</label><input id="lName" required autocomplete="name"></div>
+   <div><label for="lEmail">Email</label><input id="lEmail" type="email" required autocomplete="email"></div>
+   <div><label for="lPhone">Phone</label><input id="lPhone" type="tel" autocomplete="tel"></div>
+   <div class="full"><button class="btn fill" type="submit" style="width:100%">Request a private showing</button></div>
+  </form><p class="note">Sample listing for this preview.</p></div>`;
+  ov.classList.add('open');$('#cl').focus();
+  $('#cl').addEventListener('click',closeL);
+  $('#leadForm').addEventListener('submit',e=>{e.preventDefault();closeL();toast('Preview only: on the live site this creates the person in the CRM with this home attached and notifies the agent.')});
+}
+function closeL(){ov.classList.remove('open')}
+ov.addEventListener('click',e=>{if(e.target===ov)closeL()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeL()});
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.lc');if(c)openL(+c.dataset.id);if(e.target.id==='saveSearch')toast('Preview only: on the live site this saves the search to their CRM record and emails new matches.')});
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),5200)}
+$('#valForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Preview only: on the live site this creates a seller lead in the CRM and assigns an agent to prepare the market analysis.')});
+$('#ctForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Preview only: on the live site this message goes to the CRM and the team inbox.')});
+
+/* ---------- communities + team ---------- */
+$('#comms').innerHTML=towns.map((c,i)=>`<a class="cm" href="#communities">${scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`).join('');
+$('#more').innerHTML='<span class="mut">More communities:</span>'+moreTowns.map(c=>`<a href="#communities">${esc(c)}</a>`).join('');
+const team=[['Kevin Stewart','Broker & Team Leader','(248) 759-5474'],['Molly Winget','Senior Sales Partner','(248) 759-5474'],['Brody Parker','Sales Partner','(248) 759-5474'],['Summar Elia','Sales Partner','(248) 872-8095'],['Marc Summers','Sales Partner','(248) 759-5474'],['Adriana Dostine','Director of Operations','(248) 759-5474']];
+$('#teamGrid').innerHTML=team.map(([n,r,p])=>`<div class="pp"><div class="av" aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</div><div><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p><p><a href="tel:${p.replace(/\D/g,'')}">${p}</a></p></div></div>`).join('');
+
+/* nav highlight */
+const secs=['buy','sell','new','communities','team','contact'].map(id=>document.getElementById(id));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+}
+</script>
+</body>
