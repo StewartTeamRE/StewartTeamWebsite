@@ -1,0 +1,220 @@
+/* Stewart Team website: shared script for every page.
+   Each block only runs when its element is on the current page. */
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+
+/* ---------- drawn placeholder "photos" (replaced by real photos over time) ---------- */
+const rnd=seed=>{let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647};
+const skies=[['#4f3b56','#c99ac9','#f6d3b8'],['#6e8fb8','#bcd3ea','#f3e8df'],['#3c2c4a','#8e6aa3','#f0b48e'],['#7fa6c9','#d7e6f2','#fbf3ea']];
+const sidings=['#efe9e2','#d9d2c9','#8a8f98','#5b4e62','#e7dccb','#b9a99a','#f4f1ec','#6d7b74'];
+const roofs=['#3a3340','#4a4048','#2f3337','#5a4a42'];
+function scene(seed,o={}){
+  const r=rnd(seed*97+13),id='g'+seed+(o.k||''),sk=skies[o.sky??Math.floor(r()*4)],dusk=sk[0]==='#4f3b56'||sk[0]==='#3c2c4a';
+  const W=800,H=600,gy=470;
+  const side=sidings[Math.floor(r()*sidings.length)],roof=roofs[Math.floor(r()*roofs.length)];
+  const kind=o.kind||['colonial','ranch','modern'][Math.floor(r()*3)];
+  const win=dusk?'#f3c56b':'#9fb3c4',wx=dusk?'url(#w'+id+')':'#a9bccb';
+  let t=[];
+  for(let i=0;i<7;i++){const x=i*130-40+r()*40,h=150+r()*110;t.push(`<ellipse cx="${x}" cy="${gy-h/2+20}" rx="${70+r()*30}" ry="${h/2}" fill="${dusk?'#2d2234':'#5f7a5c'}" opacity="${.55+r()*.25}"/>`)}
+  let house='';
+  if(kind==='colonial'){
+    house=`<rect x="230" y="250" width="340" height="220" fill="${side}"/><rect x="230" y="250" width="340" height="12" fill="#000" opacity=".12"/>
+    <polygon points="210,256 400,150 590,256" fill="${roof}"/><polygon points="400,150 590,256 560,256" fill="#000" opacity=".2"/>
+    <rect x="510" y="140" width="28" height="70" fill="#7a5a52"/>
+    ${[260,330,450,520].map(x=>`<rect x="${x}" y="285" width="34" height="50" fill="${wx}"/><rect x="${x-6}" y="285" width="6" height="50" fill="${roof}"/><rect x="${x+34}" y="285" width="6" height="50" fill="${roof}"/>`).join('')}
+    ${[260,330,450,520].map(x=>`<rect x="${x}" y="380" width="34" height="50" fill="${wx}"/>`).join('')}
+    <rect x="380" y="378" width="40" height="92" fill="${roof}"/><rect x="384" y="382" width="14" height="30" fill="${win}" opacity=".7"/>
+    <polygon points="360,372 400,345 440,372" fill="${roof}"/>`;
+  }else if(kind==='ranch'){
+    house=`<rect x="150" y="330" width="500" height="140" fill="${side}"/><polygon points="120,336 260,250 540,250 680,336" fill="${roof}"/><polygon points="540,250 680,336 640,336" fill="#000" opacity=".2"/>
+    <rect x="470" y="370" width="150" height="100" fill="${dusk?'#3a3040':'#cfd4d8'}"/>${[0,1,2,3].map(i=>`<rect x="470" y="${380+i*22}" width="150" height="2" fill="#000" opacity=".15"/>`).join('')}
+    ${[190,260,350].map(x=>`<rect x="${x}" y="365" width="46" height="46" fill="${wx}"/>`).join('')}
+    <rect x="410" y="372" width="38" height="98" fill="${roof}"/>`;
+  }else if(kind==='modern'){
+    house=`<rect x="200" y="300" width="250" height="170" fill="${side}"/><rect x="430" y="220" width="200" height="250" fill="${sidings[(sidings.indexOf(side)+3)%8]}"/>
+    <rect x="190" y="288" width="270" height="14" fill="${roof}"/><rect x="420" y="208" width="220" height="14" fill="${roof}"/>
+    <rect x="460" y="250" width="140" height="80" fill="${wx}"/><rect x="460" y="360" width="140" height="80" fill="${wx}"/><rect x="530" y="250" width="3" height="190" fill="${roof}"/>
+    <rect x="230" y="330" width="110" height="70" fill="${wx}"/><rect x="370" y="360" width="40" height="110" fill="${roof}"/>`;
+  }
+  const front=Array.from({length:4},(_,i)=>{const x=[90,700,40,760][i],h=120+r()*80;return `<rect x="${x-5}" y="${gy-30}" width="10" height="40" fill="#3b2c2a"/><ellipse cx="${x}" cy="${gy-30-h/2}" rx="${45+r()*15}" ry="${h/2}" fill="${dusk?'#241b2b':'#4f6b4c'}"/>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" class="ph" aria-hidden="true">
+  <defs><linearGradient id="s${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset=".6" stop-color="${sk[1]}"/><stop offset="1" stop-color="${sk[2]}"/></linearGradient>
+  <linearGradient id="w${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#e9a94f"/></linearGradient>
+  <linearGradient id="l${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dusk?'#3b4a35':'#7d9a62'}"/><stop offset="1" stop-color="${dusk?'#232b20':'#5d7a47'}"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#s${id})"/>${dusk?`<circle cx="${560+r()*160}" cy="${90+r()*60}" r="3" fill="#fff" opacity=".8"/><circle cx="${120+r()*200}" cy="${70+r()*50}" r="2" fill="#fff" opacity=".7"/>`:''}
+  ${t.join('')}<rect y="${gy}" width="${W}" height="${H-gy}" fill="url(#l${id})"/>
+  <ellipse cx="400" cy="${gy+6}" rx="300" ry="14" fill="#000" opacity=".18"/>${house}
+  <polygon points="380,${gy} 420,${gy} 470,${H} 330,${H}" fill="${dusk?'#5b5160':'#cfc8bd'}"/>${front}</svg>`;
+}
+/* any element with data-scene="seed,kind,sky" gets a drawn picture */
+$$('[data-scene]').forEach((el,i)=>{const [seed,kind,sky]=el.dataset.scene.split(',');el.innerHTML=scene(+seed,{kind:kind||undefined,sky:sky===undefined||sky===''?undefined:+sky,k:'d'+i})});
+if($('#heroArt'))$('#heroArt').outerHTML=scene(4,{kind:'colonial',sky:2,k:'h'}).replace('class="ph"','id="heroArt"');
+
+/* ---------- shared data (sample until the Realcomp IDX feed is connected) ---------- */
+const towns=['Rochester','Rochester Hills','Oakland Twp','Shelby Township','Washington Twp','Lake Orion','Plymouth','Livonia','Northville','Canton'];
+const moreTowns=['Armada','Auburn Hills','Berkley','Birmingham','Bloomfield Hills','Clarkston','Troy','Utica','Sterling Heights','Macomb'];
+const L=[
+ {id:1,st:'Walnut Blvd',city:'Rochester',p:529900,bd:4,ba:2.5,sf:2410,t:'House',ours:1,k:'colonial'},
+ {id:2,st:'Parkdale Ave',city:'Rochester',p:389000,bd:3,ba:2,sf:1680,t:'House',ours:0,k:'ranch'},
+ {id:3,st:'Stoney Creek Ct',city:'Oakland Twp',p:874500,bd:5,ba:4.5,sf:4120,t:'House',ours:1,k:'modern'},
+ {id:4,st:'Crooks Rd',city:'Rochester Hills',p:279900,bd:2,ba:2,sf:1290,t:'Condo',ours:0,k:'modern'},
+ {id:5,st:'Brewster Rd',city:'Rochester Hills',p:615000,bd:4,ba:3.5,sf:3050,t:'House',ours:1,k:'colonial'},
+ {id:6,st:'Romeo Plank Rd',city:'Washington Twp',p:459900,bd:4,ba:2.5,sf:2560,t:'House',ours:0,k:'ranch'},
+ {id:7,st:'Indianwood Rd',city:'Lake Orion',p:199000,bd:0,ba:0,sf:0,ac:2.4,t:'Land',ours:0,k:'land'},
+ {id:8,st:'Hamlin Rd',city:'Shelby Township',p:349900,bd:3,ba:2,sf:1840,t:'House',ours:0,k:'ranch'},
+ {id:9,st:'Main St',city:'Rochester',p:449000,bd:2,ba:2.5,sf:1720,t:'Condo',ours:1,k:'modern'},
+ {id:10,st:'Orion Rd',city:'Oakland Twp',p:725000,bd:4,ba:3.5,sf:3480,t:'House',ours:0,k:'colonial'},
+ {id:11,st:'Gunn Rd',city:'Oakland Twp',p:325000,bd:0,ba:0,sf:0,ac:5.1,t:'Land',ours:1,k:'land'},
+ {id:12,st:'Northville Rd',city:'Northville',p:569000,bd:4,ba:3,sf:2780,t:'House',ours:0,k:'colonial'}
+];
+/* sample open houses: listing id, date, time */
+const OH=[
+ {id:1,d:'2026-12-05',t:'1:00 – 3:00 PM'},
+ {id:5,d:'2026-12-06',t:'12:00 – 2:00 PM'},
+ {id:9,d:'2026-12-12',t:'11:00 AM – 1:00 PM'},
+ {id:3,d:'2026-12-13',t:'1:00 – 3:00 PM'}
+];
+const opt=(a,blank)=>`<option value="">${blank}</option>`+a.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+const prices=[[300000,'$300k'],[400000,'$400k'],[500000,'$500k'],[700000,'$700k'],[1000000,'$1M']];
+const beds=[[1,'1+'],[2,'2+'],[3,'3+'],[4,'4+'],[5,'5+']];
+const cities=[...new Set([...towns,...L.map(x=>x.city)])].map(c=>[c,c]);
+const fill=(sel,html)=>$$(sel).forEach(e=>e.innerHTML=html);
+fill('#hsArea,#fArea',opt(cities,'Any city'));
+fill('#hsMax,#fMax',opt(prices,'No max'));
+fill('#hsBeds,#fBeds',opt(beds,'Any'));
+function landArt(seed){return scene(seed,{k:'x',kind:'none'})}
+const art=(x,k='c')=>x.k==='land'?landArt(x.id*7):scene(x.id*7,{kind:x.k,k:k+x.id});
+const card=x=>`<button class="lc" type="button" data-id="${x.id}">
+   <div class="pw">${art(x)}${x.ours?'<span class="tag">Stewart Team listing</span>':''}</div>
+   <div class="b"><div class="pr">${money(x.p)}</div><div>${esc(x.st)}, ${esc(x.city)}</div>
+   <div class="meta">${x.t==='Land'?x.ac+' acres · vacant land':`${x.bd} bd · ${x.ba} ba · ${x.sf.toLocaleString()} sq ft`}</div></div></button>`;
+
+/* ---------- toast + modal ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),5200)}
+const ov=$('#ov');
+function openModal(html,focusSel){$('#md').innerHTML=html;ov.classList.add('open');const c=$('#cl');c.addEventListener('click',closeModal);(focusSel?$(focusSel):c).focus()}
+function closeModal(){ov.classList.remove('open')}
+ov.addEventListener('click',e=>{if(e.target===ov)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function openL(id){
+  const x=L.find(z=>z.id===id);if(!x)return;
+  openModal(`<div class="pw">${art(x,'m')}</div><div class="b"><button class="x" type="button" aria-label="Close" id="cl">×</button>
+  <div class="pr" style="font-size:32px">${money(x.p)}</div><h3 id="mdTitle">${esc(x.st)}, ${esc(x.city)}, MI</h3>
+  ${x.t==='Land'?`<p class="mut">${x.ac} acres of vacant land. Talk to us about building with HAUS Custom Homes.</p>`:`<div class="facts"><div><b>${x.bd}</b>beds</div><div><b>${x.ba}</b>baths</div><div><b>${x.sf.toLocaleString()}</b>sq ft</div></div>`}
+  <form class="form" id="leadForm" style="margin-top:4px">
+   <div class="full"><label for="lName">Name</label><input id="lName" required autocomplete="name"></div>
+   <div><label for="lEmail">Email</label><input id="lEmail" type="email" required autocomplete="email"></div>
+   <div><label for="lPhone">Phone</label><input id="lPhone" type="tel" autocomplete="tel"></div>
+   <div class="full"><button class="btn fill" type="submit" style="width:100%">Request a private showing</button></div>
+  </form><p class="note">Sample listing for this preview.</p></div>`);
+  $('#leadForm').addEventListener('submit',e=>{e.preventDefault();closeModal();toast('Preview only: on the live site this creates a cold lead in the lead CRM with this home attached.')});
+}
+document.addEventListener('click',e=>{const c=e.target.closest('.lc');if(c)openL(+c.dataset.id)});
+
+/* ---------- home: featured homes ---------- */
+if($('#featured'))$('#featured').innerHTML=L.filter(x=>x.t!=='Land').slice(0,6).map(card).join('');
+
+/* ---------- buy page: search ---------- */
+if($('#grid')){
+  let set='all';
+  const q=new URLSearchParams(location.search);
+  [['area','#fArea'],['max','#fMax'],['beds','#fBeds']].forEach(([k,s])=>{if(q.get(k))$(s).value=q.get(k)});
+  const render=()=>{
+    const a=$('#fArea').value,ty=$('#fType').value,mx=+$('#fMax').value||Infinity,b=+$('#fBeds').value||0;
+    const rows=L.filter(x=>(set==='all'||x.ours)&&(!a||x.city===a)&&(!ty||x.t===ty)&&x.p<=mx&&(x.t==='Land'||x.bd>=b));
+    $('#grid').innerHTML=rows.length?rows.map(card).join('')
+     :`<div class="empty"><p>No homes match those filters yet.</p><p class="note" style="margin-top:6px">Set up a listing alert and we'll email you new matches the day they list.</p><a class="btn" href="listing-alerts.html" style="margin-top:14px">Create a listing alert</a></div>`;
+    $('#count').textContent=rows.length+(rows.length===1?' home':' homes');
+  };
+  render();
+  $$('.tabs button').forEach(bt=>bt.addEventListener('click',()=>{set=bt.dataset.set;$$('.tabs button').forEach(z=>z.setAttribute('aria-pressed',z===bt));render()}));
+  ['#fArea','#fType','#fMax','#fBeds'].forEach(s=>$(s).addEventListener('change',render));
+}
+
+/* ---------- open houses ---------- */
+const ohDate=d=>new Date(d+'T12:00:00');
+const ohCard=o=>{const x=L.find(z=>z.id===o.id),dt=ohDate(o.d);
+  return `<article class="oh"><div class="ohdate"><span>${dt.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${dt.getDate()}</b><span>${dt.toLocaleDateString('en-US',{month:'short'})}</span></div>
+  <button class="lc ohpic" type="button" data-id="${x.id}" aria-label="View ${esc(x.st)}"><div class="pw">${art(x,'o')}</div></button>
+  <div class="ohb"><p class="ohtime">${esc(o.t)}</p><div class="pr">${money(x.p)}</div><p>${esc(x.st)}, ${esc(x.city)}</p>
+  <p class="meta mut">${x.bd} bd · ${x.ba} ba · ${x.sf.toLocaleString()} sq ft</p>
+  <button class="btn fill rsvp" type="button" data-oh="${OH.indexOf(o)}">RSVP</button></div></article>`};
+if($('#ohList'))$('#ohList').innerHTML=OH.map(ohCard).join('');
+if($('#ohTeaser'))$('#ohTeaser').innerHTML=OH.slice(0,3).map(ohCard).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.rsvp');if(!b)return;
+  const o=OH[+b.dataset.oh],x=L.find(z=>z.id===o.id),dt=ohDate(o.d);
+  openModal(`<div class="pw">${art(x,'r')}</div><div class="b"><button class="x" type="button" aria-label="Close" id="cl">×</button>
+  <p class="ohtime">${dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} · ${esc(o.t)}</p>
+  <h3 id="mdTitle">Open house: ${esc(x.st)}, ${esc(x.city)}</h3>
+  <form class="form" id="rsvpForm" style="margin-top:4px">
+   <div class="full"><label for="rName">Name</label><input id="rName" required autocomplete="name"></div>
+   <div><label for="rEmail">Email</label><input id="rEmail" type="email" required autocomplete="email"></div>
+   <div><label for="rPhone">Phone</label><input id="rPhone" type="tel" autocomplete="tel"></div>
+   <div><label for="rGuests">Guests</label><select id="rGuests"><option>Just me</option><option>2</option><option>3</option><option>4+</option></select></div>
+   <div><label for="rAgent">Working with an agent?</label><select id="rAgent"><option>No</option><option>Yes</option></select></div>
+   <div class="full"><button class="btn fill" type="submit" style="width:100%">Save my spot</button></div>
+  </form><p class="note">Sample open house for this preview.</p></div>`,'#rName');
+  $('#rsvpForm').addEventListener('submit',ev=>{ev.preventDefault();closeModal();toast('Preview only: on the live site this RSVP creates a cold lead in the lead CRM and sends a reminder before the open house.')});
+});
+
+/* ---------- forms (front end only for now) ---------- */
+const forms={valForm:'a seller lead in the lead CRM and assigns an agent to prepare the market analysis.',ctForm:'a cold lead in the lead CRM and notifies the team inbox.',alertForm:'a cold lead in the lead CRM with these search settings and starts emailing new matches.'};
+Object.entries(forms).forEach(([id,msg])=>{const f=document.getElementById(id);if(f)f.addEventListener('submit',e=>{e.preventDefault();f.reset();toast('Preview only: on the live site this creates '+msg)})});
+
+/* listing alerts: town chips */
+if($('#aTowns'))$('#aTowns').innerHTML=[...towns,...moreTowns].map((c,i)=>`<label class="chip"><input type="checkbox" name="town" value="${esc(c)}"${i<2?' checked':''}><span>${esc(c)}</span></label>`).join('');
+if($('#aMin'))$('#aMin').innerHTML=opt([[200000,'$200k'],[300000,'$300k'],[400000,'$400k'],[500000,'$500k']],'No min');
+if($('#aMax'))$('#aMax').innerHTML=opt(prices,'No max');
+if($('#aBeds'))$('#aBeds').innerHTML=opt(beds,'Any');
+
+/* ---------- mortgage calculator ---------- */
+if($('#calc')){
+  const v=id=>parseFloat($(id).value)||0;
+  const parts=[['Principal & interest','pi','var(--lav)'],['Property taxes','tax','#d9b26a'],['Home insurance','ins','#8fb3a8'],['HOA','hoa','#c48b9f']];
+  const run=()=>{
+    const price=v('#cPrice'),dpPct=v('#cDown'),rate=v('#cRate')/100/12,n=v('#cTerm')*12;
+    const down=price*dpPct/100,loan=Math.max(price-down,0);
+    const pi=rate?loan*rate*(1+rate)**n/((1+rate)**n-1):loan/n;
+    const m={pi,tax:price*v('#cTax')/100/12,ins:v('#cIns')/12,hoa:v('#cHoa')};
+    const total=Object.values(m).reduce((a,b)=>a+b,0);
+    $('#cDownAmt').textContent=money(down);
+    $('#cTotal').textContent=money(total);
+    $('#cBars').innerHTML=parts.filter(([,k])=>m[k]>0).map(([l,k,c])=>`<div class="crow"><span>${l}</span><div class="cbar"><i style="width:${(m[k]/total*100).toFixed(1)}%;background:${c}"></i></div><b>${money(m[k])}</b></div>`).join('');
+    $('#cLoan').textContent=money(loan);
+    $('#cInt').textContent=money(Math.max(pi*n-loan,0));
+  };
+  $$('#calc input,#calc select').forEach(i=>i.addEventListener('input',run));
+  run();
+}
+
+/* ---------- communities ---------- */
+if($('#comms')){
+  $('#comms').innerHTML=towns.map((c,i)=>`<a class="cm" href="buy.html?area=${encodeURIComponent(c)}">${scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`).join('');
+  $('#more').innerHTML='<span class="mut">More communities:</span>'+moreTowns.map(c=>`<a href="buy.html?area=${encodeURIComponent(c)}">${esc(c)}</a>`).join('');
+}
+
+/* ---------- team ---------- */
+const team=[['Kevin Stewart','Broker & Team Leader','(248) 759-5474','img/kevin.jpg','kevin'],['Molly Winget','Senior Sales Partner','(248) 759-5474','img/molly.jpg','molly'],['Brody Parker','Sales Partner','(248) 759-5474','img/brody.jpg','brody'],['Summar Elia','Sales Partner','(248) 872-8095','img/summar.jpg','summar'],['Adriana Dostine','Director of Operations','(248) 759-5474','img/adriana.jpg','adriana']];
+if($('#teamGrid'))$('#teamGrid').innerHTML=team.map(([n,r,p,img,em])=>`<article class="pp"><div class="ph2"><img src="${img}" alt="${esc(n)}" loading="lazy" width="640" height="800"></div><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p><p><a href="tel:${p.replace(/\D/g,'')}">${p}</a><br><a href="mailto:${em}@stewartteam.com">${em}@stewartteam.com</a></p></article>`).join('');
+
+/* ---------- reviews (from Google, Nov 2026) ---------- */
+const reviews=[["Aaron Jerome","2 weeks ago","We worked with Kevin and Summar to sell, and purchase, a new home this past summer. From beginning to end the experience was absolutely delightful. They listened attentively to our needs in our unique situation, laid out a plan and followed it perfectly. While the whole team was great, a special shout out to Summar for being amazing during the whole process. As our agent, she showed us so many houses, but what we were really grateful for was how she really got to know our family, how we thought, and what we were looking for. This helped her find the perfect house for us and we couldn’t be happier."],["Frank Pierce","2 months ago","I walked in to Stewart office and two hours later Molly Winget had made arrangements for us to review several homes. We suggested a couple others that could be interesting.\n\nEverything was perfect and exactly what we wanted to see.\n\nNow the difficult part!!!! We liked three of the places that Molly shared with us.\n\nNo pressure is what made it such a pleasure.\n\nWell we decided on one made the offer and actually closed on it is less than 3 weeeks.\n\nFor you Molly. We are still thinking about the other two.\n\nWe are having a great time getting our new home ready for moving the rest of our stuff in!"],["P M","3 months ago","We worked with Summar and could not have asked for a better realtor. From start to finish, she went above and beyond to make sure our deal came together. She was always responsive, proactive, and willing to do whatever it took to keep things moving forward.\n\nHer communication, attention to detail, and commitment to our best interests were truly outstanding. We felt like we had someone in our corner every step of the way even after closing.\n\nIf you’re looking for a realtor who genuinely cares about their clients and will go the extra mile to get the job done, I highly recommend calling Summar!"],["Chris Atallah","5 months ago","We recently purchased a home with the help of the Stewart Team and we couldn’t have asked for a better experience. The entire team was wonderful to work with and truly went the extra mile. In particular, Molly, Adriana, and Kevin did an incredible job. They were all thorough, attentive, responsive, patient and knowledgeable.\n\nOur agent, Molly, was supportive and kept us informed every step of the way. She was always available to answer questions, and help us navigate decisions with confidence - even after hours. She knew exactly what we were looking for. She made the negotiation seamless and stress free, but what really set her apart was how much she genuinely cared about helping us find the right home.\n\nAt every showing, negotiation, and milestone, it felt like Molly was treating our home search as if it were her own. She celebrated the exciting moments with us and consistently went above and beyond to make sure everything stayed on track.\n\nIf you’re looking for a realtor who is knowledgeable, responsive, trustworthy, and genuinely cares about their clients, I cannot recommend Molly and the entire Stewart Team highly enough!"],["Jacob Fulton","5 months ago","Molly and the Stewart team were an absolute pleasure to work with! From first consultation to the final closing Molly went above and beyond to keep us on the right track and help us find our first home. She really cared about the details and listened to what our wants and needs were. Would highly recommend her and her team!"]];
+const rvRow=$('#rvRow');
+if(rvRow){
+  rvRow.innerHTML=reviews.map(([n,w,t])=>`<article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>${esc(t)}</blockquote><button class="more" type="button" hidden>Read more</button><footer><b>${esc(n)}</b>Google review · ${esc(w)}</footer></article>`).join('');
+  const fit=()=>rvRow.querySelectorAll('.rv').forEach(a=>{const q=a.querySelector('blockquote'),b=a.querySelector('.more');if(!a.classList.contains('open'))b.hidden=q.scrollHeight<=q.clientHeight+2});
+  fit();const rvRo=new ResizeObserver(fit);rvRo.observe(rvRow);
+  rvRow.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const a=b.closest('.rv');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Show less':'Read more'});
+  let rvI=0;
+  const rvGo=i=>{const n=reviews.length;rvI=(i+n)%n;const c=rvRow.children[rvI];rvRow.scrollTo({left:c.offsetLeft-rvRow.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('#rvCount').textContent=(rvI+1)+' / '+n;fit()};
+  $('#rvPrev').addEventListener('click',()=>rvGo(rvI-1));$('#rvNext').addEventListener('click',()=>rvGo(rvI+1));
+  rvRow.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rvGo(rvI+1);if(e.key==='ArrowLeft')rvGo(rvI-1)});
+  let rvX=null;rvRow.addEventListener('touchstart',e=>{rvX=e.touches[0].clientX},{passive:true});
+  rvRow.addEventListener('touchend',e=>{if(rvX===null)return;const d=e.changedTouches[0].clientX-rvX;if(Math.abs(d)>40)rvGo(rvI+(d<0?1:-1));rvX=null});
+  window.addEventListener('resize',()=>rvGo(rvI));
+  $('#rvCount').textContent='1 / '+reviews.length;
+}
+}

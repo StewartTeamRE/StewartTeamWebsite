@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculator | Stewart Team</title>
+<meta name="description" content="Estimate a monthly mortgage payment with taxes, insurance and HOA.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-dark-32.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-dark-512.png?v=2">
+<link rel="apple-touch-icon" href="img/icon-dark-180.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Public+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=202611301525">
+</head>
+<body>
+<header><div class="hd">
+  <a class="logo" href="index.html"><img src="img/logo-white.png" alt="Stewart Team Real Estate Partners" width="900" height="221"></a>
+  <nav id="nav"><div class="dd"><a href="buy.html" class="ddt on" aria-haspopup="true">Buy <span aria-hidden="true">▾</span></a><div class="sub"><a href="buy.html">Search homes</a><a href="open-houses.html">Open houses</a><a href="listing-alerts.html">Listing alerts</a><a href="mortgage-calculator.html">Mortgage calculator</a></div></div><div class="dd"><a href="sell.html" class="ddt" aria-haspopup="true">Sell <span aria-hidden="true">▾</span></a><div class="sub"><a href="sell.html">What's my home worth?</a><a href="sell.html#listing">Why list with us</a></div></div><a href="new-construction.html">New Construction</a><a href="communities.html">Communities</a><div class="dd"><a href="about.html" class="ddt" aria-haspopup="true">About <span aria-hidden="true">▾</span></a><div class="sub"><a href="about.html">Mission & values</a><a href="team.html">Our team</a><a href="reviews.html">Reviews</a></div></div><a href="contact.html">Contact</a></nav>
+  <a class="btn call" href="tel:2487595474">(248) 759-5474</a>
+</div></header>
+<main>
+<section class="phead"><div class="wrap"><h1>Mortgage calculator</h1><p class="mut">Estimate your monthly payment. Change any number and the payment updates as you type.</p></div></section>
+<section class="band" style="padding-top:28px"><div class="wrap calc" id="calc">
+  <div class="cin">
+    <div><label for="cPrice">Home price ($)</label><input id="cPrice" type="number" inputmode="decimal" min="0" step="1000" value="450000"></div>
+    <div><label for="cDown">Down payment (%)</label><input id="cDown" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="20"><span class="hint" id="cDownAmt"></span></div>
+    <div><label for="cRate">Interest rate (%)</label><input id="cRate" type="number" inputmode="decimal" min="0" step="0.05" value="6.5"></div>
+    <div><label for="cTerm">Loan term</label><select id="cTerm"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+    <div><label for="cTax">Property tax (% of price per year)</label><input id="cTax" type="number" inputmode="decimal" min="0" step="0.05" value="1.5"></div>
+    <div><label for="cIns">Home insurance ($ per year)</label><input id="cIns" type="number" inputmode="decimal" min="0" step="50" value="1500"></div>
+    <div><label for="cHoa">HOA ($ per month)</label><input id="cHoa" type="number" inputmode="decimal" min="0" step="10" value="0"></div>
+  </div>
+  <div class="cout">
+    <p class="mut">Estimated monthly payment</p>
+    <p class="ctotal" id="cTotal" aria-live="polite"></p>
+    <div id="cBars"></div>
+    <div class="cfacts"><div><span class="mut">Loan amount</span><b id="cLoan"></b></div><div><span class="mut">Total interest</span><b id="cInt"></b></div></div>
+    <p class="note">The starting numbers are examples. Your rate, taxes and insurance will depend on your lender, your town and your home. This is an estimate, not a loan offer.</p>
+    <a class="btn fill" href="contact.html">Talk to us about financing</a>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="ft">
+    <div><img src="img/logo-white.png" alt="Stewart Team Real Estate Partners" width="900" height="221" style="width:220px;height:auto"><p style="margin-top:14px;font-size:15px">405 S Main St, Rochester, MI 48307<br>(248) 759-5474<br>kevin@stewartteam.com</p></div>
+    <div><h4>Buy</h4><a href="buy.html">Search homes</a><a href="open-houses.html">Open houses</a><a href="listing-alerts.html">Listing alerts</a><a href="mortgage-calculator.html">Mortgage calculator</a></div>
+    <div><h4>Sell &amp; build</h4><a href="sell.html">Home valuation</a><a href="sell.html#listing">Why list with us</a><a href="new-construction.html">New construction</a><a href="communities.html">Communities</a></div>
+    <div><h4>About</h4><a href="about.html">Mission &amp; values</a><a href="team.html">Our team</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a><a href="https://www.instagram.com/stewartteamrealestatepartners/">Instagram</a></div>
+  </div>
+  <div class="legal"><span>© Stewart Team Real Estate Partners 2026. All rights reserved.</span><span>Privacy policy · Equal Housing Opportunity</span></div>
+</footer>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdTitle"><div class="md" id="md"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/site.js?v=202611301525"></script>
+</body>
+</html>
