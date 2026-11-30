@@ -6,6 +6,10 @@ const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 
+/* ---------- mobile menu ---------- */
+const mb=$('.menuBtn');
+if(mb)mb.addEventListener('click',()=>{const h=$('header'),o=h.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+
 /* ---------- drawn placeholder "photos" (replaced by real photos over time) ---------- */
 const rnd=seed=>{let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647};
 const skies=[['#4f3b56','#c99ac9','#f6d3b8'],['#6e8fb8','#bcd3ea','#f3e8df'],['#3c2c4a','#8e6aa3','#f0b48e'],['#7fa6c9','#d7e6f2','#fbf3ea']];

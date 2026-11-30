@@ -56,6 +56,7 @@ HEAD = """<!DOCTYPE html>
 <body>
 <header><div class="hd">
   <a class="logo" href="index.html"><img src="img/logo-white.png" alt="Stewart Team Real Estate Partners" width="900" height="221"></a>
+  <button class="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">{nav}</nav>
   <a class="btn call" href="tel:2487595474">(248) 759-5474</a>
 </div></header>
