@@ -104,11 +104,13 @@ nav a:hover,nav a.on{opacity:1;color:var(--lav)}
 .cm:hover svg{transform:scale(1.05)}
 .more{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:16px}
 .more a{color:var(--mut);text-decoration:none}.more a:hover{color:var(--ink)}
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
-.pp{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;align-items:center;border-top:1px solid #d8d2da;padding-top:20px}
-.av{width:88px;height:88px;border-radius:50%;background:#ece6ef;display:grid;place-items:center;font:400 28px Aboreto,serif;color:var(--plum)}
-.pp h3{font-size:22px}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:40px}
+.pp h3{font-size:21px;margin-top:14px}
 .pp p{font-size:15px}
+.ph2{aspect-ratio:4/5;overflow:hidden;background:#ece6ef;display:grid;place-items:center}
+.ph2 img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform .7s}
+.pp:hover .ph2 img{transform:scale(1.03)}
+.av{font:400 40px Aboreto,serif;color:var(--plum)}
 .quote{font:400 clamp(26px,3.4vw,42px)/1.15 Aboreto,serif;letter-spacing:-.04em;text-transform:uppercase}
 .revs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .revs span{border:1px solid #8a7093;padding:8px 14px;font-size:15px}
@@ -131,10 +133,10 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
 .facts b{display:block;font:400 24px Aboreto,serif;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 18px;max-width:min(520px,calc(100% - 32px));z-index:60;display:none;font-size:15px}
 .toast.show{display:block}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comms{grid-template-columns:repeat(3,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comms{grid-template-columns:repeat(3,minmax(0,1fr))}.team{grid-template-columns:repeat(3,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.intro,.split,.contact,.devs,.md{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:1fr 1fr}.split .plate{order:-1;aspect-ratio:4/3}nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}.call{display:none}
 .plateHero{height:auto;min-height:0;display:flex;flex-direction:column}.plateHero>svg{position:relative;height:320px}.plateHero h2{top:20px}.search{position:relative;left:auto;bottom:auto;transform:none;width:auto;margin:0 max(5vw,16px);grid-template-columns:1fr 1fr;background:var(--bg2)}.search .go{grid-column:1/-1}}
-@media(max-width:520px){.grid,.team{grid-template-columns:minmax(0,1fr)}.comms{grid-template-columns:1fr 1fr}.form{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}.svc{justify-content:flex-start;gap:8px 20px}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:1fr 1fr}.comms{grid-template-columns:1fr 1fr}.form{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}.svc{justify-content:flex-start;gap:8px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph,.cm svg{transition:none}}
 </style>
 </head>
@@ -392,8 +394,8 @@ $('#ctForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();t
 /* ---------- communities + team ---------- */
 $('#comms').innerHTML=towns.map((c,i)=>`<a class="cm" href="#communities">${scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`).join('');
 $('#more').innerHTML='<span class="mut">More communities:</span>'+moreTowns.map(c=>`<a href="#communities">${esc(c)}</a>`).join('');
-const team=[['Kevin Stewart','Broker & Team Leader','(248) 759-5474'],['Molly Winget','Senior Sales Partner','(248) 759-5474'],['Brody Parker','Sales Partner','(248) 759-5474'],['Summar Elia','Sales Partner','(248) 872-8095'],['Marc Summers','Sales Partner','(248) 759-5474'],['Adriana Dostine','Director of Operations','(248) 759-5474']];
-$('#teamGrid').innerHTML=team.map(([n,r,p])=>`<div class="pp"><div class="av" aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</div><div><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p><p><a href="tel:${p.replace(/\D/g,'')}">${p}</a></p></div></div>`).join('');
+const team=[['Kevin Stewart','Broker & Team Leader','(248) 759-5474','img/kevin.jpg'],['Molly Winget','Senior Sales Partner','(248) 759-5474',''],['Brody Parker','Sales Partner','(248) 759-5474','img/brody.jpg'],['Summar Elia','Sales Partner','(248) 872-8095',''],['Adriana Dostine','Director of Operations','(248) 759-5474','img/adriana.jpg']];
+$('#teamGrid').innerHTML=team.map(([n,r,p,img])=>`<article class="pp"><div class="ph2">${img?`<img src="${img}" alt="${esc(n)}" loading="lazy" width="640" height="800">`:`<span class="av" aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</span>`}</div><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p><p><a href="tel:${p.replace(/\D/g,'')}">${p}</a></p></article>`).join('');
 
 /* nav highlight */
 const secs=['buy','sell','new','communities','team','contact'].map(id=>document.getElementById(id));
