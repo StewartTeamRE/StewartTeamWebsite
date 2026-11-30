@@ -101,6 +101,7 @@ nav a:hover,nav a.on{opacity:1;color:var(--lav)}
 .pillars .pw{aspect-ratio:4/3;margin-bottom:18px}
 .pillars h3{margin-bottom:10px}
 .lcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.hausplate{aspect-ratio:21/9;margin-top:40px}
 .devs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
 .dev .pw{aspect-ratio:16/10}
 .dev div.b{padding:20px 0}
@@ -240,12 +241,9 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
 <section class="band dark" id="new"><div class="wrap">
   <div class="split" style="align-items:end">
     <div><h2>New construction with HAUS Custom Homes</h2></div>
-    <p class="mut">We are the real estate team for HAUS Custom Homes, from finding the lot to the day you get your keys, and the lead sales team for Pine Knoll and Sanctuary at River's Edge.</p>
+    <p class="mut">We are the real estate team for HAUS Custom Homes, from finding the lot to the day you get your keys.</p>
   </div>
-  <div class="devs">
-    <article class="dev"><div class="pw" id="dev1"></div><div class="b"><h3>Pine Knoll</h3><p class="mut" style="margin:6px 0 14px">New homes community</p><a class="btn ghost" href="#contact">Ask about available homes</a></div></article>
-    <article class="dev"><div class="pw" id="dev2"></div><div class="b"><h3>Sanctuary at River's Edge</h3><p class="mut" style="margin:6px 0 14px">New homes community</p><a class="btn ghost" href="#contact">Ask about available homes</a></div></article>
-  </div>
+  <div class="pw hausplate" id="dev1"></div>
   <p style="margin-top:28px"><a class="btn" href="https://www.hauscustomhomes.com">Build with HAUS Custom Homes</a></p>
 </div></section>
 
@@ -365,7 +363,7 @@ $('#pil1').innerHTML=scene(61,{kind:'colonial',sky:3,k:'p1'});
 $('#pil2').innerHTML=scene(72,{kind:'ranch',sky:1,k:'p2'});
 $('#pil3').innerHTML=scene(85,{kind:'modern',sky:0,k:'p3'});
 $('#dev1').innerHTML=scene(33,{kind:'modern',sky:1,k:'d1'});
-$('#dev2').innerHTML=scene(48,{kind:'colonial',sky:3,k:'d2'});
+
 
 /* ---------- data ---------- */
 const towns=['Rochester','Rochester Hills','Oakland Twp','Shelby Township','Washington Twp','Lake Orion','Plymouth','Livonia','Northville','Canton'];
