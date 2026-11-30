@@ -101,7 +101,16 @@ nav a:hover,nav a.on{opacity:1;color:var(--lav)}
 .pillars .pw{aspect-ratio:4/3;margin-bottom:18px}
 .pillars h3{margin-bottom:10px}
 .lcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
-.hausplate{aspect-ratio:21/9;margin-top:40px}
+.collage{position:relative;aspect-ratio:1380/760;max-width:1240px;margin:0 auto}
+.collage img{position:absolute;object-fit:cover;display:block}
+.c-main{left:21.8%;top:16%;width:56.9%;height:62.7%}
+.c-tl{left:0;top:0;width:25.6%;height:41.4%}
+.c-tr{left:69.1%;top:0;width:30%;height:30.7%}
+.c-bl{left:8.8%;top:48%;width:16.8%;height:41.4%}
+.c-br{left:78.9%;top:53.6%;width:21.1%;height:46.4%}
+.hauscopy{display:grid;justify-items:center;text-align:center;gap:18px;max-width:760px;margin:clamp(-48px,-3vw,-16px) auto 0;position:relative}
+.hauscopy h2{font-size:clamp(36px,5vw,64px)}
+@media(max-width:760px){.collage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}.collage img{position:static;width:100%;height:auto;aspect-ratio:4/3}.c-main{grid-column:1/-1}.c-br{aspect-ratio:4/3}.hauscopy{margin-top:28px}}
 .devs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
 .dev .pw{aspect-ratio:16/10}
 .dev div.b{padding:20px 0}
@@ -225,7 +234,7 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
   <div class="plate" id="sellArt"></div>
 </div></section>
 
-<section class="band" id="listing"><div class="wrap">
+<section class="band dark" id="listing"><div class="wrap">
   <div class="lhead">
     <h2>What listing with us looks like</h2>
     <p class="mut">From the first walkthrough to closing day, here is what you can expect when you list with the Stewart Team.</p>
@@ -238,16 +247,23 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
   <div class="lcta"><a class="btn fill" href="#contact">Book a listing consultation</a><a class="btn ghost" href="#sell">Get my home value</a></div>
 </div></section>
 
-<section class="band dark" id="new"><div class="wrap">
-  <div class="split" style="align-items:end">
-    <div><h2>New construction with HAUS Custom Homes</h2></div>
-    <p class="mut">We are the real estate team for HAUS Custom Homes, from finding the lot to the day you get your keys.</p>
+<section class="band" id="new"><div class="wrap">
+  <div class="collage">
+    <img class="c-main" src="https://images.squarespace-cdn.com/content/v1/690cdd49b4b5601a95e641fe/c3cf4681-6db2-4107-877d-8c0012706740/50-print-P1042800.jpg?format=1500w" alt="White brick HAUS custom home with a circular drive" loading="lazy">
+    <img class="c-tl" src="https://images.squarespace-cdn.com/content/v1/690cdd49b4b5601a95e641fe/4401c68d-75c4-43a4-a145-32ae684fccda/4852+N+Harsdale+Final+Interior+Photo-65.jpg?format=750w" alt="Dining room with a long table and crystal chandelier" loading="lazy">
+    <img class="c-tr" src="https://images.squarespace-cdn.com/content/v1/690cdd49b4b5601a95e641fe/98aa33e4-6ce8-48ff-a4ed-64ad656569b1/4852+N+Harsdale+Final+Interior+Photo-74.jpg?format=750w" alt="Kitchen with island seating and a glass-front bar" loading="lazy">
+    <img class="c-bl" src="https://images.squarespace-cdn.com/content/v1/690cdd49b4b5601a95e641fe/080fccf7-b753-4d97-bbdb-209380843eac/67157+Rachael+Ln-2.jpg?format=750w" alt="Stone and brick HAUS home entry" loading="lazy">
+    <img class="c-br" src="https://images.squarespace-cdn.com/content/v1/690cdd49b4b5601a95e641fe/40dcf95c-f808-42f1-a376-a92e27fe7680/4852+N+Harsdale+Final+Interior+Photo-33.jpg?format=750w" alt="Limestone fireplace" loading="lazy">
   </div>
-  <div class="pw hausplate" id="dev1"></div>
-  <p style="margin-top:28px"><a class="btn" href="https://www.hauscustomhomes.com">Build with HAUS Custom Homes</a></p>
+  <div class="hauscopy">
+    <h2>New construction with HAUS Custom Homes</h2>
+    <p class="mut">We are the real estate team for HAUS Custom Homes, from finding the lot to the day you get your keys.</p>
+    <a class="btn" href="https://www.hauscustomhomes.com">Build with HAUS Custom Homes</a>
+    <p class="note">Photos courtesy of HAUS Custom Homes</p>
+  </div>
 </div></section>
 
-<section class="band" id="communities"><div class="wrap">
+<section class="band" id="communities" style="background:var(--bg2)"><div class="wrap">
   <h2>Explore our neighborhoods</h2>
   <p class="mut" style="margin-top:10px;max-width:60ch">Schools, downtowns, parks and what homes are selling for, community by community.</p>
   <div class="comms" id="comms"></div>
@@ -362,7 +378,7 @@ $('#sellArt').innerHTML=scene(21,{kind:'modern',sky:2,k:'s'});
 $('#pil1').innerHTML=scene(61,{kind:'colonial',sky:3,k:'p1'});
 $('#pil2').innerHTML=scene(72,{kind:'ranch',sky:1,k:'p2'});
 $('#pil3').innerHTML=scene(85,{kind:'modern',sky:0,k:'p3'});
-$('#dev1').innerHTML=scene(33,{kind:'modern',sky:1,k:'d1'});
+
 
 
 /* ---------- data ---------- */
