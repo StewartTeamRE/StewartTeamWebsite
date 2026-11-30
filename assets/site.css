@@ -233,7 +233,8 @@ legend{font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
 @media(max-width:860px){
   .menuBtn{display:inline-flex;align-items:center}
   .hd{flex-wrap:wrap}
-  nav{display:none;width:100%;margin:8px 0 6px;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  nav{display:none;width:100%;margin:8px 0 6px;flex-direction:column;flex-wrap:nowrap;gap:0;border-top:1px solid var(--line)}
+  .dd{width:100%}
   header.open nav{display:flex;max-height:calc(100svh - 80px);overflow-y:auto}
   nav>a,.ddt{display:block;padding:14px 4px;font-size:18px;border-bottom:1px solid var(--line);opacity:1}
   .ddt span{display:none}
