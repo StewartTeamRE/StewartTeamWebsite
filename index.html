@@ -113,9 +113,21 @@ nav a:hover,nav a.on{opacity:1;color:var(--lav)}
 .ph2 img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform .7s}
 .pp:hover .ph2 img{transform:scale(1.03)}
 .av{font:400 40px Aboreto,serif;color:var(--plum)}
+.rvhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.score{display:grid;justify-items:end;gap:2px;font-size:15px;color:#e0d1e6}
+.score b{font:400 clamp(48px,6vw,72px)/1 Aboreto,serif;color:var(--ink);letter-spacing:-.05em}
+.stars{color:var(--gold);letter-spacing:.12em;font-size:18px}
+.rvrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,calc((100% - 48px)/3));gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.rv{scroll-snap-align:start;border-top:1px solid #8a7093;padding-top:20px;display:flex;flex-direction:column;gap:14px}
+.rv blockquote{margin:0;font-size:16px;line-height:1.65;color:#f3eaf6;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.rv.open blockquote{display:block}
+.rv .more{background:none;border:0;color:var(--ink);text-decoration:underline;font:300 15px 'Public Sans',sans-serif;cursor:pointer;padding:0;align-self:start;min-height:32px}
+.rv footer{background:none;padding:0;color:#e0d1e6;font-size:14px;margin-top:auto}
+.rv footer b{display:block;font-weight:400;color:var(--ink);font-size:16px}
+.rvnav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.rvnav .btn.ghost{min-width:48px;padding:0 14px;border-color:#8a7093}
+@media(max-width:760px){.rvrow{grid-auto-columns:85%}.score{justify-items:start}}
 .quote{font:400 clamp(26px,3.4vw,42px)/1.15 Aboreto,serif;letter-spacing:-.04em;text-transform:uppercase}
-.revs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.revs span{border:1px solid #8a7093;padding:8px 14px;font-size:15px}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
 .info p{margin-top:14px}
 .info b{font-weight:400;color:var(--lav)}
@@ -233,10 +245,16 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
   <div class="team" id="teamGrid"></div>
 </div></section>
 
-<section class="band dark"><div class="wrap split">
-  <div><p class="quote">What our clients say</p><p class="mut" style="margin-top:14px">Reviews from buyers and sellers we've helped across Oakland and Macomb County.</p></div>
-  <div><div class="revs"><span>Chris Atallah</span><span>Jacob Fulton</span><span>Molly Sprouse</span><span>Brian Bjorklund</span></div>
-  <p class="note" style="margin-top:14px">Your existing reviews move over from the current site, with their full text, when the site goes live.</p></div>
+<section class="band dark" id="reviews"><div class="wrap">
+  <div class="rvhead">
+    <div><h2>What our clients say</h2><p class="mut" style="margin-top:12px">Buyers and sellers across Oakland and Macomb County.</p></div>
+    <div class="score"><b>4.9</b><span class="stars" aria-hidden="true">★★★★★</span><span>52 Google reviews</span></div>
+  </div>
+  <div class="rvrow" id="rvRow" tabindex="0" aria-label="Client reviews"></div>
+  <div class="rvnav">
+    <div><button class="btn ghost" type="button" id="rvPrev" aria-label="Previous review">←</button> <button class="btn ghost" type="button" id="rvNext" aria-label="Next review">→</button></div>
+    <a class="btn" href="https://maps.google.com/?cid=3068530459994993357">See all reviews on Google</a>
+  </div>
 </div></section>
 
 <section class="band" id="contact"><div class="wrap contact">
@@ -397,6 +415,17 @@ $('#comms').innerHTML=towns.map((c,i)=>`<a class="cm" href="#communities">${scen
 $('#more').innerHTML='<span class="mut">More communities:</span>'+moreTowns.map(c=>`<a href="#communities">${esc(c)}</a>`).join('');
 const team=[['Kevin Stewart','Broker & Team Leader','(248) 759-5474','img/kevin.jpg'],['Molly Winget','Senior Sales Partner','(248) 759-5474','img/molly.jpg'],['Brody Parker','Sales Partner','(248) 759-5474','img/brody.jpg'],['Summar Elia','Sales Partner','(248) 872-8095','img/summar.jpg'],['Adriana Dostine','Director of Operations','(248) 759-5474','img/adriana.jpg']];
 $('#teamGrid').innerHTML=team.map(([n,r,p,img])=>`<article class="pp"><div class="ph2">${img?`<img src="${img}" alt="${esc(n)}" loading="lazy" width="640" height="800">`:`<span class="av" aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</span>`}</div><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p><p><a href="tel:${p.replace(/\D/g,'')}">${p}</a></p></article>`).join('');
+
+/* reviews (from Google, Nov 2026) */
+const reviews=[["Aaron Jerome", "2 weeks ago", "We worked with Kevin and Summar to sell, and purchase, a new home this past summer. From beginning to end the experience was absolutely delightful. They listened attentively to our needs in our unique situation, laid out a plan and followed it perfectly. While the whole team was great, a special shout out to Summar for being amazing during the whole process. As our agent, she showed us so many houses, but what we were really grateful for was how she really got to know our family, how we thought, and what we were looking for. This helped her find the perfect house for us and we couldn’t be happier."], ["Frank Pierce", "2 months ago", "I walked in to Stewart office and two hours later Molly Winget had made arrangements for us to review several homes. We suggested a couple others that could be interesting.\n\nEverything was perfect and exactly what we wanted to see.\n\nNow the difficult part!!!! We liked three of the places that Molly shared with us.\n\nNo pressure is what made it such a pleasure.\n\nWell we decided on one made the offer and actually closed on it is less than 3 weeeks.\n\nFor you Molly. We are still thinking about the other two.\n\nWe are having a great time getting our new home ready for moving the rest of our stuff in!"], ["P M", "3 months ago", "We worked with Summar and could not have asked for a better realtor. From start to finish, she went above and beyond to make sure our deal came together. She was always responsive, proactive, and willing to do whatever it took to keep things moving forward.\n\nHer communication, attention to detail, and commitment to our best interests were truly outstanding. We felt like we had someone in our corner every step of the way even after closing.\n\nIf you’re looking for a realtor who genuinely cares about their clients and will go the extra mile to get the job done, I highly recommend calling Summar!"], ["Chris Atallah", "5 months ago", "We recently purchased a home with the help of the Stewart Team and we couldn’t have asked for a better experience. The entire team was wonderful to work with and truly went the extra mile. In particular, Molly, Adriana, and Kevin did an incredible job. They were all thorough, attentive, responsive, patient and knowledgeable.\n\nOur agent, Molly, was supportive and kept us informed every step of the way. She was always available to answer questions, and help us navigate decisions with confidence - even after hours. She knew exactly what we were looking for. She made the negotiation seamless and stress free, but what really set her apart was how much she genuinely cared about helping us find the right home.\n\nAt every showing, negotiation, and milestone, it felt like Molly was treating our home search as if it were her own. She celebrated the exciting moments with us and consistently went above and beyond to make sure everything stayed on track.\n\nIf you’re looking for a realtor who is knowledgeable, responsive, trustworthy, and genuinely cares about their clients, I cannot recommend Molly and the entire Stewart Team highly enough!"], ["Jacob Fulton", "5 months ago", "Molly and the Stewart team were an absolute pleasure to work with! From first consultation to the final closing Molly went above and beyond to keep us on the right track and help us find our first home. She really cared about the details and listened to what our wants and needs were. Would highly recommend her and her team!"]];
+const rvRow=$('#rvRow');
+rvRow.innerHTML=reviews.map(([n,w,t])=>`<article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>${esc(t)}</blockquote><button class="more" type="button" hidden>Read more</button><footer><b>${esc(n)}</b>Google review · ${esc(w)}</footer></article>`).join('');
+const fit=()=>rvRow.querySelectorAll('.rv').forEach(a=>{const q=a.querySelector('blockquote'),b=a.querySelector('.more');if(!a.classList.contains('open'))b.hidden=q.scrollHeight<=q.clientHeight+2});
+fit();const rvRo=new ResizeObserver(fit);rvRo.observe(rvRow);
+rvRow.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const a=b.closest('.rv');a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Show less':'Read more'});
+const step=d=>{const c=rvRow.querySelector('.rv');rvRow.scrollBy({left:d*((c?c.offsetWidth:300)+24),behavior:'smooth'})};
+$('#rvPrev').addEventListener('click',()=>step(-1));$('#rvNext').addEventListener('click',()=>step(1));
+rvRow.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 /* nav highlight */
 const secs=['buy','sell','new','communities','team','contact'].map(id=>document.getElementById(id));
