@@ -96,6 +96,11 @@ nav a:hover,nav a.on{opacity:1;color:var(--lav)}
 .light select option{background:#fff}
 .dark{background:var(--plum)}
 .dark .mut,.dark .note{color:#e0d1e6}
+.lhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pillars .pw{aspect-ratio:4/3;margin-bottom:18px}
+.pillars h3{margin-bottom:10px}
+.lcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
 .devs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
 .dev .pw{aspect-ratio:16/10}
 .dev div.b{padding:20px 0}
@@ -152,7 +157,7 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 18px;max-width:min(520px,calc(100% - 32px));z-index:60;display:none;font-size:15px}
 .toast.show{display:block}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comms{grid-template-columns:repeat(3,minmax(0,1fr))}.team{grid-template-columns:repeat(3,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.intro,.split,.contact,.devs,.md{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:1fr 1fr}.split .plate{order:-1;aspect-ratio:4/3}nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}.call{display:none}
+@media(max-width:760px){.lhead,.pillars,.intro,.split,.contact,.devs,.md{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:1fr 1fr}.split .plate{order:-1;aspect-ratio:4/3}nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}.call{display:none}
 .plateHero{height:auto;min-height:0;display:flex;flex-direction:column}.plateHero>svg{position:relative;height:320px}.plateHero h2{top:20px}.search{position:relative;left:auto;bottom:auto;transform:none;width:auto;margin:0 max(5vw,16px);grid-template-columns:1fr 1fr;background:var(--bg2)}.search .go{grid-column:1/-1}}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:1fr 1fr}.comms{grid-template-columns:1fr 1fr}.form{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}.svc{justify-content:flex-start;gap:8px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph,.cm svg{transition:none}}
@@ -205,13 +210,8 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
 
 <section class="band light" id="sell"><div class="wrap split">
   <div>
-    <h2>Thinking of selling? Start with what your home is worth.</h2>
-    <p class="mut" style="margin-top:14px">Tell us about your home and an agent will send a custom market analysis, built from recent sales on your street, not an online estimate.</p>
-    <div class="pts">
-      <div><b>Professional photography on every listing.</b> <span class="mut">Your home is shown the way buyers will remember it.</span></div>
-      <div><b>Marketing that reaches your neighbors.</b> <span class="mut">Social, print and our local network work together.</span></div>
-      <div><b>An operations team behind every deal.</b> <span class="mut">Documents, deadlines and vendors are handled so you are never chasing anyone.</span></div>
-    </div>
+    <h2>What's your home worth?</h2>
+    <p class="mut" style="margin-top:14px;max-width:46ch">Tell us about your home and an agent will send you a custom market analysis, built from recent sales near you, not an online estimate.</p>
     <form class="form" id="valForm">
       <div class="full"><label for="vAddr">Property address</label><input id="vAddr" required autocomplete="street-address" placeholder="Street, city"></div>
       <div><label for="vName">Name</label><input id="vName" required autocomplete="name"></div>
@@ -222,6 +222,19 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
     </form>
   </div>
   <div class="plate" id="sellArt"></div>
+</div></section>
+
+<section class="band" id="listing"><div class="wrap">
+  <div class="lhead">
+    <h2>What listing with us looks like</h2>
+    <p class="mut">From the first walkthrough to closing day, here is what you can expect when you list with the Stewart Team.</p>
+  </div>
+  <div class="pillars">
+    <article><div class="pw" id="pil1"></div><h3>Professional photography</h3><p class="mut">Every listing is professionally photographed, so your home is shown the way buyers will remember it.</p></article>
+    <article><div class="pw" id="pil2"></div><h3>Marketing that reaches your neighbors</h3><p class="mut">Social media, print and our local network work together to put your home in front of the right buyers.</p></article>
+    <article><div class="pw" id="pil3"></div><h3>An operations team behind every deal</h3><p class="mut">Documents, deadlines and vendors are handled for you, so you are never chasing anyone.</p></article>
+  </div>
+  <div class="lcta"><a class="btn fill" href="#contact">Book a listing consultation</a><a class="btn ghost" href="#sell">Get my home value</a></div>
 </div></section>
 
 <section class="band dark" id="new"><div class="wrap">
@@ -287,7 +300,7 @@ footer h4{margin:0 0 10px;font:400 15px 'Public Sans',sans-serif;color:var(--lav
 <footer>
   <div class="ft">
     <div><img src="img/logo-white.png" alt="Stewart Team Real Estate Partners" width="900" height="221" style="width:220px;height:auto"><p style="margin-top:14px;font-size:15px">405 S Main St, Rochester, MI 48307<br>(248) 759-5474</p></div>
-    <div><h4>Buy &amp; sell</h4><a href="#buy">Search homes</a><a href="#sell">Home valuation</a><a href="#sell">Why list with us</a><a href="#new">New construction</a></div>
+    <div><h4>Buy &amp; sell</h4><a href="#buy">Search homes</a><a href="#sell">Home valuation</a><a href="#listing">Why list with us</a><a href="#new">New construction</a></div>
     <div><h4>About</h4><a href="#team">Team</a><a href="#communities">Communities</a><a href="#contact">Contact</a><a href="#contact">Blog</a></div>
     <div><h4>Follow</h4><a href="https://www.instagram.com/stewartteamrealestatepartners/">Instagram</a><a href="https://www.facebook.com/">Facebook</a><a href="https://www.zillow.com/">Zillow</a></div>
   </div>
@@ -348,6 +361,9 @@ function scene(seed,o={}){
 }
 $('#heroArt').outerHTML=scene(4,{kind:'colonial',sky:2,k:'h'}).replace('class="ph"','id="heroArt"');
 $('#sellArt').innerHTML=scene(21,{kind:'modern',sky:2,k:'s'});
+$('#pil1').innerHTML=scene(61,{kind:'colonial',sky:3,k:'p1'});
+$('#pil2').innerHTML=scene(72,{kind:'ranch',sky:1,k:'p2'});
+$('#pil3').innerHTML=scene(85,{kind:'modern',sky:0,k:'p3'});
 $('#dev1').innerHTML=scene(33,{kind:'modern',sky:1,k:'d1'});
 $('#dev2').innerHTML=scene(48,{kind:'colonial',sky:3,k:'d2'});
 
