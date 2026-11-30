@@ -6,7 +6,10 @@ The new website for Stewart Team Real Estate Partners (Rochester, MI), built to 
 Test site, not live on stewartteam.com yet. Listings are samples until the Realcomp IDX feed is approved, and the drawn house images are placeholders for real photography.
 
 ## Structure
-- `index.html`: the whole site (styles and script included)
+- `src/pages/*.html`: the content of each page (edit these)
+- `build.py`: adds the shared header, menu and footer to every page. Run `python3 build.py` after editing, then commit the generated `.html` files
+- `assets/site.css`, `assets/site.js`: shared styles and script
+- `img/`: logos, icons, headshots and photos
 
 ## Roadmap
 1. Polish design and copy, add buyer/seller experience, community and team bio pages
