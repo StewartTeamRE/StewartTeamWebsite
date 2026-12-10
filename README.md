@@ -11,10 +11,13 @@ Test site, not live on stewartteam.com yet. Listings are samples until the Realc
 - `assets/site.css`, `assets/site.js`: shared styles and script
 - `img/`: logos, icons, headshots and photos
 
-## Roadmap
-1. Polish design and copy, add buyer/seller experience, community and team bio pages
-2. Real photos, headshots and reviews
-3. Forms (contact, home value, showing requests) create a cold lead in a separate cold-lead CRM, not the team's relationship CRM
-3a. Client reviews: hand-picked Google reviews styled on the page, plus a "See more Google reviews" button to the Google profile
-4. Realcomp IDX feed for live listings
-5. Point stewartteam.com here and retire Ylopo
+## To-do list
+Done so far: multi-page site, logo and tab icon, team headshots, mission and values, Google reviews, HAUS photo collage, open houses (sample), listing alerts, mortgage calculator, mobile menu.
+
+1. Photos: hero, home value section, listing pillars, community tiles
+2. Agent bios in their own words, plus 2-3 concrete team promises
+3. Buyer and listing consultation steps ("our method")
+4. Forms (contact, home value, showing requests, open house RSVPs, listing alerts) create a cold lead in a separate cold-lead CRM, not the team's relationship CRM
+5. Realcomp IDX feed for live listings
+6. Open houses page updated live from the MLS: every open house in the area, grouped by day, with filters (this weekend, city, price, beds, our listings), RSVP and add to calendar. Work started on the `open-houses-live` branch (page reads data/open-houses.json; a scheduled job will refresh it from Realcomp)
+7. Point stewartteam.com here and retire Ylopo
