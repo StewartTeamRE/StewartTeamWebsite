@@ -98,6 +98,15 @@ def esc(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def photo_html(c):
+    p = c.get("photo")
+    if not p:
+        return f'<figure class="cphoto"><div class="pw" data-scene="{c["seed"]},,"></div></figure>'
+    lic = f', <a href="{p["licenseUrl"]}">{p["license"]}</a>' if p["licenseUrl"] else ", " + p["license"]
+    return (f'<figure class="cphoto"><div class="pw"><img src="{p["url"]}" alt="{esc(p["alt"])}" loading="lazy"></div>'
+            f'<figcaption>{esc(p["alt"])}. Photo: <a href="{p["source"]}">{esc(p["artist"])}</a>{lic}, via Wikimedia Commons</figcaption></figure>')
+
+
 def build_communities():
     """One page per community from data/communities.json: about paragraphs first,
     then the home search filtered to that town."""
@@ -113,8 +122,7 @@ def build_communities():
 <section class="band" style="padding-top:36px"><div class="wrap cabout">
   <div class="cpar">{paras}</div>
   <aside class="cfacts2">
-    <figure class="cphoto"><div class="pw"><img src="{c["photo"]["url"]}" alt="{esc(c["photo"]["alt"])}" loading="lazy"></div>
-      <figcaption>{esc(c["photo"]["alt"])}. Photo: <a href="{c["photo"]["source"]}">{esc(c["photo"]["artist"])}</a>{(", <a href=\"" + c["photo"]["licenseUrl"] + "\">" + c["photo"]["license"] + "</a>") if c["photo"]["licenseUrl"] else ", " + c["photo"]["license"]}, via Wikimedia Commons</figcaption></figure>
+    {photo_html(c)}
     <h3>Schools</h3><p class="mut">{esc(c["schools"])}</p>
     <h3>Highlights</h3><ul>{hl}</ul>
   </aside>

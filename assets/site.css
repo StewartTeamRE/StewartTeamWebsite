@@ -111,6 +111,7 @@ nav a:hover,nav a.on{opacity:1;color:var(--lav)}
 .cm{position:relative;aspect-ratio:3/4;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;align-items:end;padding:16px;font:400 20px/1 Aboreto,serif;letter-spacing:-.04em}
 .cm svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;transition:transform .7s;filter:brightness(.72)}
 .cm span{position:relative;z-index:1}
+.comms.sm{margin-top:20px}.comms.sm .cm{aspect-ratio:4/3;font-size:17px;padding:12px}
 .cm:hover svg{transform:scale(1.05)}
 .more{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:16px}
 .more a{color:var(--mut);text-decoration:none}.more a:hover{color:var(--ink)}
