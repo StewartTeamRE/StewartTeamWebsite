@@ -191,7 +191,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.rsvp');if(!b)re
 const pageForms={
   valForm:f=>({form:'Home value request',name:val(f,'#vName'),email:val(f,'#vEmail'),phone:val(f,'#vPhone'),property:val(f,'#vAddr'),details:'Planning to sell: '+val(f,'#vWhen')}),
   ctForm:f=>({form:'Contact form',name:val(f,'#cName'),email:val(f,'#cEmail'),phone:val(f,'#cPhone'),details:'Looking to: '+val(f,'#cHelp'),message:val(f,'#cMsg')}),
-  alertForm:f=>({form:'Listing alert signup',name:val(f,'#aName'),email:val(f,'#aEmail'),phone:val(f,'#aPhone'),details:['Towns: '+([...f.querySelectorAll('[name=town]:checked')].map(i=>i.value).join(', ')||'Any'),'Price: '+(f.querySelector('#aMin').selectedOptions[0].text)+' to '+(f.querySelector('#aMax').selectedOptions[0].text),'Beds: '+f.querySelector('#aBeds').selectedOptions[0].text,'Type: '+val(f,'#aType'),'Emails: '+val(f,'#aFreq')].join('. ')})
+  alertForm:f=>({form:'Listing alert signup',name:(val(f,'#aFirst')+' '+val(f,'#aLast')).trim(),email:val(f,'#aEmail'),phone:val(f,'#aPhone'),message:val(f,'#aNotes'),details:['Towns: '+([...[...f.querySelectorAll('[name=town]:checked')].map(i=>i.value),...(val(f,'#aOther')?[val(f,'#aOther')]:[])].join(', ')||'Any'),'Price: '+f.querySelector('#aMin').selectedOptions[0].text+' to '+f.querySelector('#aMax').selectedOptions[0].text,'Beds: '+f.querySelector('#aBeds').selectedOptions[0].text,'Baths: '+f.querySelector('#aBaths').selectedOptions[0].text,'Type: '+val(f,'#aType'),'Emails: '+val(f,'#aFreq')].join('. ')}),
 };
 const thanks={valForm:'Thank you! An agent will prepare your market analysis and reach out soon.',ctForm:'Thank you! The right agent will reach out shortly.',alertForm:'You are all set! New listings that match will come to your inbox.'};
 Object.entries(pageForms).forEach(([id,build])=>{const f=document.getElementById(id);if(!f)return;
@@ -201,8 +201,10 @@ Object.entries(pageForms).forEach(([id,build])=>{const f=document.getElementById
 
 /* listing alerts: town chips */
 if($('#aTowns'))$('#aTowns').innerHTML=[...towns,...moreTowns].map((c,i)=>`<label class="chip"><input type="checkbox" name="town" value="${esc(c)}"${i<2?' checked':''}><span>${esc(c)}</span></label>`).join('');
-if($('#aMin'))$('#aMin').innerHTML=opt([[200000,'$200k'],[300000,'$300k'],[400000,'$400k'],[500000,'$500k']],'No min');
-if($('#aMax'))$('#aMax').innerHTML=opt(prices,'No max');
+const alertPrices=[100,150,200,250,300,350,400,450,500,550,600,650,700,750,800,900,1000,1250,1500,1750,2000,2500,3000,4000,5000].map(k=>[k*1000,k<1000?'$'+k+'k':'$'+(k/1000)+'M']);
+if($('#aMin'))$('#aMin').innerHTML=opt(alertPrices,'No min');
+if($('#aMax'))$('#aMax').innerHTML=opt(alertPrices,'No max');
+if($('#aBaths'))$('#aBaths').innerHTML=opt([[1,'1+'],[1.5,'1.5+'],[2,'2+'],[2.5,'2.5+'],[3,'3+'],[3.5,'3.5+'],[4,'4+']],'Any');
 if($('#aBeds'))$('#aBeds').innerHTML=opt(beds,'Any');
 
 /* ---------- mortgage calculator ---------- */

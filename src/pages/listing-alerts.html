@@ -5,14 +5,20 @@ description: Get new Greater Rochester listings by email.
 <section class="phead"><div class="wrap"><h1>Listing alerts</h1><p class="mut">Tell us what you are looking for and we will email you new listings the day they hit the market.</p></div></section>
 <section class="band" style="padding-top:28px"><div class="wrap split" style="align-items:start">
   <form class="form" id="alertForm" style="margin-top:0">
-    <div><label for="aName">Name</label><input id="aName" required autocomplete="name"></div>
+    <div><label for="aFirst">First name</label><input id="aFirst" required autocomplete="given-name"></div>
+    <div><label for="aLast">Last name</label><input id="aLast" required autocomplete="family-name"></div>
     <div><label for="aEmail">Email</label><input id="aEmail" type="email" required autocomplete="email"></div>
+    <div><label for="aPhone">Phone</label><input id="aPhone" type="tel" autocomplete="tel"></div>
     <div class="full"><fieldset><legend>Towns</legend><div class="chips" id="aTowns"></div></fieldset></div>
+    <div class="full"><label for="aOther">Other towns or neighborhoods</label><input id="aOther" placeholder="Type any towns not listed, separated by commas"></div>
     <div><label for="aMin">Min price</label><select id="aMin"></select></div>
     <div><label for="aMax">Max price</label><select id="aMax"></select></div>
     <div><label for="aBeds">Beds</label><select id="aBeds"></select></div>
+    <div><label for="aBaths">Baths</label><select id="aBaths"></select></div>
     <div><label for="aType">Type</label><select id="aType"><option>Any type</option><option>House</option><option>Condo</option><option>Land</option></select></div>
-    <div class="full"><label for="aFreq">How often</label><select id="aFreq"><option>As soon as they list</option><option>Daily summary</option><option>Weekly summary</option></select></div>
+    <div><label for="aFreq">How often</label><select id="aFreq"><option>As soon as they list</option><option>Daily summary</option><option>Weekly summary</option></select></div>
+    <div class="full"><label for="aNotes">Notes</label><textarea id="aNotes" placeholder="Anything else we should know? Must-haves, school district, timing, a first floor primary, a big yard…"></textarea></div>
+    <p class="full note">After you sign up, one of our agents will reach out to learn more about what you're looking for, so your alerts match exactly.</p>
     <div class="full"><button class="btn fill" type="submit">Start my alerts</button></div>
   </form>
   <div class="aside">
