@@ -237,7 +237,13 @@ if($('#calc')){
 
 /* ---------- communities ---------- */
 if($('#comms')){
-  $('#comms').innerHTML=towns.map((c,i)=>`<a class="cm" href="community-${townSlug[c]}.html">${scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`).join('');
+  const tile=(c,i,ph)=>`<a class="cm" href="community-${townSlug[c]}.html">${ph?`<img src="${esc(ph.url)}" alt="${esc(ph.alt)}" loading="lazy">`:scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`;
+  $('#comms').innerHTML=towns.map((c,i)=>tile(c,i,null)).join('');
+  fetch('data/communities.json').then(r=>r.json()).then(D=>{
+    const by={};D.forEach(d=>by[d.slug]=d.photo);
+    $('#comms').innerHTML=towns.map((c,i)=>tile(c,i,by[townSlug[c]])).join('');
+    if($('#credits'))$('#credits').innerHTML='Town photos via Wikimedia Commons: '+D.map(d=>`${esc(d.name)} by <a href="${esc(d.photo.source)}">${esc(d.photo.artist)}</a> (${esc(d.photo.license)})`).join('; ')+'.';
+  }).catch(()=>{});
   $('#more').innerHTML='<span class="mut">More communities:</span>'+moreTowns.map(c=>`<a href="buy.html?area=${encodeURIComponent(c)}">${esc(c)}</a>`).join('');
 }
 

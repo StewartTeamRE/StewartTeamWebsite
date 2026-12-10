@@ -113,7 +113,8 @@ def build_communities():
 <section class="band" style="padding-top:36px"><div class="wrap cabout">
   <div class="cpar">{paras}</div>
   <aside class="cfacts2">
-    <div class="pw" data-scene="{c["seed"]},,"></div>
+    <figure class="cphoto"><div class="pw"><img src="{c["photo"]["url"]}" alt="{esc(c["photo"]["alt"])}" loading="lazy"></div>
+      <figcaption>{esc(c["photo"]["alt"])}. Photo: <a href="{c["photo"]["source"]}">{esc(c["photo"]["artist"])}</a>{(", <a href=\"" + c["photo"]["licenseUrl"] + "\">" + c["photo"]["license"] + "</a>") if c["photo"]["licenseUrl"] else ", " + c["photo"]["license"]}, via Wikimedia Commons</figcaption></figure>
     <h3>Schools</h3><p class="mut">{esc(c["schools"])}</p>
     <h3>Highlights</h3><ul>{hl}</ul>
   </aside>

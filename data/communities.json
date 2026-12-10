@@ -10,7 +10,20 @@
    "Every holiday season, the Big, Bright Light Show wraps the buildings along Main Street in lights. It kicks off with fireworks the Monday before Thanksgiving and stays lit into January. Meadow Brook Hall, Meadow Brook Theatre and Oakland University are just minutes away."
   ],
   "schools": "Rochester Community Schools",
-  "highlights": ["Walkable downtown Main Street", "Paint Creek Trail and Rochester Riverwalk", "Big, Bright Light Show", "Rochester Municipal Park"]
+  "highlights": [
+   "Walkable downtown Main Street",
+   "Paint Creek Trail and Rochester Riverwalk",
+   "Big, Bright Light Show",
+   "Rochester Municipal Park"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/DowntownRochesterMiChristmas.jpg/1000px-DowntownRochesterMiChristmas.jpg",
+   "alt": "Downtown Rochester lit up for the Big, Bright Light Show",
+   "artist": "Lrgjr72",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:DowntownRochesterMiChristmas.jpg"
+  }
  },
  {
   "slug": "rochester-hills",
@@ -23,7 +36,20 @@
    "Meadow Brook Hall, the 1920s Tudor revival mansion built by Matilda Dodge Wilson, is a local treasure with tours, gardens and a holiday light show. Oakland University and Meadow Brook Theatre are here too, along with easy access to M-59 and shopping along Rochester Road."
   ],
   "schools": "Rochester Community Schools (most of the city) and Avondale Schools",
-  "highlights": ["Innovation Hills", "Bloomer Park and the Clinton River Trail", "Meadow Brook Hall", "Oakland University"]
+  "highlights": [
+   "Innovation Hills",
+   "Bloomer Park and the Clinton River Trail",
+   "Meadow Brook Hall",
+   "Oakland University"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/The_Dodge_Mansion_at_Meadowbrook.jpg/1000px-The_Dodge_Mansion_at_Meadowbrook.jpg",
+   "alt": "Meadow Brook Hall in the fall",
+   "artist": "Lrgjr72",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Dodge_Mansion_at_Meadowbrook.jpg"
+  }
  },
  {
   "slug": "oakland-twp",
@@ -36,7 +62,20 @@
    "The Paint Creek Cider Mill is a local landmark, and Stony Creek Metropark and Bald Mountain Recreation Area are both a short drive away."
   ],
   "schools": "Rochester Community Schools (most of the township)",
-  "highlights": ["Larger lots and new construction", "Bear Creek Nature Park", "Paint Creek Trail and Cider Mill", "Cranberry Lake Farm"]
+  "highlights": [
+   "Larger lots and new construction",
+   "Bear Creek Nature Park",
+   "Paint Creek Trail and Cider Mill",
+   "Cranberry Lake Farm"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Rochester_Michigan_Paint_Creek_Trail.JPG/1000px-Rochester_Michigan_Paint_Creek_Trail.JPG",
+   "alt": "The wooded Paint Creek Trail",
+   "artist": "Cjunker1",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Rochester_Michigan_Paint_Creek_Trail.JPG"
+  }
  },
  {
   "slug": "shelby-township",
@@ -49,7 +88,20 @@
    "Cherry Creek Golf Club, the 24-mile Macomb Orchard Trail and the shopping and dining along Hall Road (M-59) round it out."
   ],
   "schools": "Utica Community Schools, including Eisenhower High School",
-  "highlights": ["Stony Creek Metropark", "River Bends Park", "Macomb Orchard Trail", "Cherry Creek Golf Club"]
+  "highlights": [
+   "Stony Creek Metropark",
+   "River Bends Park",
+   "Macomb Orchard Trail",
+   "Cherry Creek Golf Club"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/22_Mile_Road_-_Shelby_Township%2C_MI.jpg/1000px-22_Mile_Road_-_Shelby_Township%2C_MI.jpg",
+   "alt": "Fall color along 22 Mile Road in Shelby Township",
+   "artist": "GeorgeGull",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:22_Mile_Road_-_Shelby_Township%2C_MI.jpg"
+  }
  },
  {
   "slug": "washington-twp",
@@ -62,7 +114,20 @@
    "Stony Creek Metropark sits along the township's southwest edge, and the historic village of Romeo, which is partly in the township, adds a classic small-town downtown."
   ],
   "schools": "Romeo Community Schools (most of the township), with parts served by Utica and Rochester schools",
-  "highlights": ["Westview Orchards and cider mills", "Near Stony Creek Metropark", "Historic Octagon House", "Village of Romeo"]
+  "highlights": [
+   "Westview Orchards and cider mills",
+   "Near Stony Creek Metropark",
+   "Historic Octagon House",
+   "Village of Romeo"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/RomeoMichiganB.JPG/1000px-RomeoMichiganB.JPG",
+   "alt": "Downtown Romeo, next door to Washington Township",
+   "artist": "Andrew Jameson",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:RomeoMichiganB.JPG"
+  }
  },
  {
   "slug": "lake-orion",
@@ -75,7 +140,20 @@
    "Bald Mountain Recreation Area covers 4,600 acres of steep hills, trails, inland lakes and trout streams, and Orion Oaks County Park and Indianwood Golf & Country Club are close by."
   ],
   "schools": "Lake Orion Community Schools",
-  "highlights": ["Lake living and boating", "Historic downtown village", "Paint Creek and Polly Ann Trails", "Bald Mountain Recreation Area"]
+  "highlights": [
+   "Lake living and boating",
+   "Historic downtown village",
+   "Paint Creek and Polly Ann Trails",
+   "Bald Mountain Recreation Area"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Downtownlakeorion.jpg",
+   "alt": "Downtown Lake Orion",
+   "artist": "TheKuLeR",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtownlakeorion.jpg"
+  }
  },
  {
   "slug": "plymouth",
@@ -88,7 +166,20 @@
    "Hines Park and its trails are close by, and the Old Village neighborhood adds even more character."
   ],
   "schools": "Plymouth-Canton Community Schools, home to the Plymouth-Canton Educational Park (three high schools on one campus)",
-  "highlights": ["Kellogg Park and downtown", "Plymouth Ice Festival", "Art in the Park", "Hines Park nearby"]
+  "highlights": [
+   "Kellogg Park and downtown",
+   "Plymouth Ice Festival",
+   "Art in the Park",
+   "Hines Park nearby"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Downtown_plymouth_fountain.JPG/1000px-Downtown_plymouth_fountain.JPG",
+   "alt": "The fountain in Kellogg Park, downtown Plymouth",
+   "artist": "Wrifraff101",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "source": "https://commons.wikimedia.org/wiki/File:Downtown_plymouth_fountain.JPG"
+  }
  },
  {
   "slug": "livonia",
@@ -101,7 +192,20 @@
    "For shopping, there's Laurel Park Place, Livonia Marketplace and Wonderland Village, and Schoolcraft College is right in town."
   ],
   "schools": "Livonia Public Schools and Clarenceville School District",
-  "highlights": ["Many parks and nature preserves", "Greenmead Historical Park", "Hines Park", "Laurel Park Place"]
+  "highlights": [
+   "Many parks and nature preserves",
+   "Greenmead Historical Park",
+   "Hines Park",
+   "Laurel Park Place"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/GreenmeadChurchLivoniaMi.jpg/1000px-GreenmeadChurchLivoniaMi.jpg",
+   "alt": "The church at Greenmead Historical Park",
+   "artist": "Andrew Jameson",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:GreenmeadChurchLivoniaMi.jpg"
+  }
  },
  {
   "slug": "northville",
@@ -114,7 +218,20 @@
    "Maybury State Park offers nearly 1,000 acres for hiking, biking and horseback riding, and a marked bike path connects town to Maybury and the trails of Hines Park. Twelve Oaks Mall in Novi is just minutes away."
   ],
   "schools": "Northville Public Schools",
-  "highlights": ["Victorian downtown", "Mill Race Historical Village", "Maybury State Park", "Bike path to Hines Park"]
+  "highlights": [
+   "Victorian downtown",
+   "Mill Race Historical Village",
+   "Maybury State Park",
+   "Bike path to Hines Park"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/NorthvilleMichiganDowntown1.jpg/1000px-NorthvilleMichiganDowntown1.jpg",
+   "alt": "Downtown Northville",
+   "artist": "Dave Parker",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:NorthvilleMichiganDowntown1.jpg"
+  }
  },
  {
   "slug": "canton",
@@ -127,6 +244,19 @@
    "Cherry Hill Village adds a walkable, small-town feel and the Village Theater at Cherry Hill, which hosts plays, concerts and art exhibits."
   ],
   "schools": "Plymouth-Canton Community Schools (most of Canton), with parts served by Wayne-Westland and Van Buren schools",
-  "highlights": ["Heritage Park and Summit on the Park", "Cherry Hill Village", "Village Theater at Cherry Hill", "Pheasant Run Golf Club"]
+  "highlights": [
+   "Heritage Park and Summit on the Park",
+   "Cherry Hill Village",
+   "Village Theater at Cherry Hill",
+   "Pheasant Run Golf Club"
+  ],
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Building_in_Cherry_Hill_Historic_District%2C_MI.jpg/1000px-Building_in_Cherry_Hill_Historic_District%2C_MI.jpg",
+   "alt": "A historic building in Cherry Hill Village",
+   "artist": "Andrew Jameson",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Building_in_Cherry_Hill_Historic_District%2C_MI.jpg"
+  }
  }
 ]

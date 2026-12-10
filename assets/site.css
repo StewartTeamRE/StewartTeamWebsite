@@ -272,3 +272,12 @@ legend{font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
 .confirm h3{font-size:clamp(26px,3vw,36px)}
 .confirm p{max-width:52ch}
 .light .confirm{background:#fff;border-color:#e3dce6}
+/* real photos */
+.plateHero>img.heroImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+.plate img,.pillars .pw img,.tz .pw img,.cphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.cm>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .7s;filter:brightness(.7)}
+.cm:hover>img{transform:scale(1.05)}
+.cphoto{margin:0 0 8px}
+.cphoto figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.45}
+.cphoto figcaption a,#credits a{color:var(--mut)}
+@media(max-width:760px){.plateHero>img.heroImg{position:relative;height:320px}}
