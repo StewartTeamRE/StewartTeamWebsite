@@ -23,5 +23,5 @@ Done so far: multi-page site, logo and tab icon, team headshots, mission and val
 3e. Decided (Dec 2026): use "19+ years"; MLS reach "98%"; leave Ylopo-dependent claims (ad campaigns on 100+ websites, 24/7 AI) off the site; team cards show each agent's cell; no vendor info on the website
 4. Forms (contact, home value, showing requests, open house RSVPs, listing alerts) create a cold lead in a separate cold-lead CRM, not the team's relationship CRM
 5. Realcomp IDX feed for live listings
-6. Open houses page updated live from the MLS: every open house in the area, grouped by day, with filters (this weekend, city, price, beds, our listings), RSVP and add to calendar. Work started on the `open-houses-live` branch (page reads data/open-houses.json; a scheduled job will refresh it from Realcomp)
+6. Open houses page updated live from the MLS: every open house in the area, grouped by day, with filters (this weekend, city, price, beds, our listings), RSVP and add to calendar. Include a map view (toggle between list and map; pins from each listing's MLS latitude/longitude, click a pin for the home, time and RSVP; e.g. Leaflet with OpenStreetMap tiles). Work started on the `open-houses-live` branch (page reads data/open-houses.json; a scheduled job will refresh it from Realcomp)
 7. Point stewartteam.com here and retire Ylopo
