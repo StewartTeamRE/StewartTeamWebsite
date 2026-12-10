@@ -8,7 +8,7 @@ const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 
 /* ---------- leads: every form posts here (Google Apps Script web app -> "Website Leads" sheet + email) ----------
    Paste the web app URL from scripts/leads-apps-script.gs below. While it is empty, forms run in preview mode. */
-const LEADS_URL='';
+const LEADS_URL='https://script.google.com/a/macros/kevinstewartteam.com/s/AKfycbwwgWpQ3GNDgcXxqBVGpRBx9k3TsdB6AHJm2M2eKg2_uaFPN_d7GG-7g89opakGUk9W/exec';
 const CONSENT_HTML='<div class="full"><label class="chk"><input type="checkbox" name="consent" value="yes"><span>I agree to receive calls and texts from Stewart Team Real Estate Partners about my request. Message and data rates may apply. Reply STOP to opt out.</span></label></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">';
 const val=(f,sel)=>{const el=f.querySelector(sel);return el?el.value.trim():''};
 function sendLead(f,lead,done){
