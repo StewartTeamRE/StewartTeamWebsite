@@ -107,6 +107,62 @@ def photo_html(c):
             f'<figcaption>{esc(p["alt"])}. Photo: <a href="{p["source"]}">{esc(p["artist"])}</a>{lic}, via Wikimedia Commons</figcaption></figure>')
 
 
+def build_agents():
+    """One page per team member from data/agents.json: photo, bio, contact, their Google reviews,
+    their listings (once the MLS feed is live) and a contact form."""
+    import json, time
+    v = time.strftime("%Y%m%d%H%M")
+    for a in json.loads((ROOT / "data" / "agents.json").read_text()):
+        def card(r):
+            paras = "".join(f"<p>{esc(p)}</p>" for p in r[1].split("\n") if p.strip())
+            return (f'<article class="arv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span>'
+                    f'<blockquote>{paras}</blockquote><footer><b>{esc(r[0])}</b>Google review</footer></article>')
+        if a["reviews"]:
+            rv_head = f"What clients say about {esc(a['first'])}"
+            rv = "".join(card(r) for r in a["reviews"])
+        else:
+            rv_head = "What clients say about our team"
+            rv = "".join(card(r) for r in a["team"])
+        tel = "".join(ch for ch in a["phone"] if ch.isdigit())
+        listings = "" if a.get("ops") else f"""<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>{esc(a['first'])}'s listings</h2>
+  <p class="mut" style="margin-top:12px;max-width:60ch">{esc(a['first'])}'s current listings and open houses will show here automatically once our MLS feed is connected.</p>
+</div></section>"""
+        body = f"""<section class="band ahead"><div class="wrap agent">
+  <div class="aphoto"><img src="{a['img']}" alt="{esc(a['name'])}" width="640" height="800"></div>
+  <div class="ainfo">
+    <p class="crumb"><a href="about.html#team">Our team</a> / {esc(a['name'])}</p>
+    <h1>{esc(a['name'])}</h1>
+    <p class="arole">{esc(a['role'])}</p>
+    <p class="abio">{esc(a['intro'])}</p>
+    <p class="anote">Full bio coming soon.</p>
+    <p class="acontact"><a href="tel:{tel}">{esc(a['phone'])}</a><a href="mailto:{a['email']}">{esc(a['email'])}</a></p>
+    <div class="ctabtns"><a class="btn fill" href="#agentMsg">Send {esc(a['first'])} a message</a><a class="btn ghost" href="tel:{tel}">Call {esc(a['first'])}</a></div>
+    <p class="mut ateam">When you hire one of us, you get all of us: the whole Stewart Team works behind every client.</p>
+  </div>
+</div></section>
+<section class="band light"><div class="wrap">
+  <div class="head"><h2>{rv_head}</h2><a class="btn" href="https://maps.google.com/?cid=3068530459994993357">All reviews on Google</a></div>
+  <div class="arvs">{rv}</div>
+</div></section>
+{listings}
+<section class="band" id="agentMsg"><div class="wrap contact">
+  <div class="info"><h2>Message {esc(a['first'])}</h2><p class="mut">Questions about a home, selling, or just getting started? Send a note and {esc(a['first'])} will get back to you.</p></div>
+  <form class="form" id="agentForm" data-agent="{esc(a['name'])}" style="margin-top:0">
+    <div><label for="gName">Name</label><input id="gName" required autocomplete="name"></div>
+    <div><label for="gPhone">Phone</label><input id="gPhone" type="tel" autocomplete="tel"></div>
+    <div class="full"><label for="gEmail">Email</label><input id="gEmail" type="email" required autocomplete="email"></div>
+    <div class="full"><label for="gMsg">Message</label><textarea id="gMsg"></textarea></div>
+    <div class="full"><button class="btn fill" type="submit">Send message</button></div>
+  </form>
+</div></section>"""
+        title = f'{a["name"]}, {a["role"]} | Stewart Team'
+        desc = f'{a["name"]}, {a["role"]} at Stewart Team Real Estate Partners in Rochester, Michigan. Reviews, contact and listings.'
+        html = HEAD.format(title=esc(title), description=esc(desc), nav=nav("about"), v=v) + body + "\n" + FOOT.format(v=v)
+        (ROOT / f'agent-{a["slug"]}.html').write_text(html)
+        print("built", f'agent-{a["slug"]}.html')
+
+
 def build_communities():
     """One page per community from data/communities.json: about paragraphs first,
     then the home search filtered to that town."""
@@ -152,3 +208,4 @@ def build_communities():
 if __name__ == "__main__":
     build()
     build_communities()
+    build_agents()

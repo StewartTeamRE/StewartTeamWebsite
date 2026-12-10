@@ -283,3 +283,25 @@ legend{font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
 .cphoto figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.45}
 .cphoto figcaption a,#credits a{color:var(--mut)}
 @media(max-width:760px){.plateHero>img.heroImg{position:relative;height:320px}}
+/* divider between homepage reviews and the closing CTA */
+#reviews+.ctaband::before{content:"";display:block;max-width:1240px;margin:0 auto clamp(56px,8vw,120px);border-top:1px solid rgba(255,255,255,.28)}
+#reviews+.ctaband{padding-top:0}
+/* agent pages */
+.agent{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.aphoto{aspect-ratio:4/5;overflow:hidden;background:#ece6ef}
+.aphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.ainfo h1{font-size:clamp(40px,5.5vw,72px);margin-top:10px}
+.arole{color:var(--lav);font-size:19px;margin-top:10px}
+.abio{font-size:18px;line-height:1.65;margin-top:22px;max-width:56ch}
+.anote{font-size:14px;color:var(--mut);margin-top:8px;font-style:italic}
+.acontact{display:flex;flex-wrap:wrap;gap:6px 26px;margin:22px 0 24px;font-size:17px}
+.ateam{margin-top:22px;font-size:15px;max-width:52ch}
+.arvs{columns:3 300px;column-gap:24px;margin-top:32px}
+.arv{break-inside:avoid;background:#fff;color:var(--ltink);border:1px solid #e4dde8;padding:24px;margin-bottom:24px}
+.arv blockquote{margin:12px 0 16px;font-size:16px;line-height:1.6}
+.arv blockquote p+p{margin-top:10px}
+.arv footer b{display:block}
+.arv footer{font-size:14px;color:#6d6472}
+.pp h3 a{color:inherit;text-decoration:none}.pp h3 a:hover{color:var(--lav)}
+.pp .ppmore{font-size:14px;display:inline-block;margin-top:6px}
+@media(max-width:760px){.agent{grid-template-columns:minmax(0,1fr)}.aphoto{max-width:380px}}
