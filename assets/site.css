@@ -242,3 +242,15 @@ legend{font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
   .sub a{padding:10px 4px;font-size:16px;color:var(--mut)}
   .call{display:none}
 }
+
+/* community pages */
+.crumb{font-size:15px;color:var(--mut);margin-bottom:14px}
+.crumb a{color:var(--lav);text-decoration:none}
+.cabout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.cpar p{font-size:18px;line-height:1.7;max-width:66ch}
+.cpar p+p{margin-top:18px}
+.cfacts2{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px);display:grid;gap:10px}
+.cfacts2 .pw{aspect-ratio:4/3;margin-bottom:8px}
+.cfacts2 h3{font-size:20px;margin-top:10px}
+.cfacts2 ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:4px}
+@media(max-width:760px){.cabout{grid-template-columns:minmax(0,1fr)}.cfacts2{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}

@@ -59,6 +59,7 @@ if($('#heroArt'))$('#heroArt').outerHTML=scene(4,{kind:'colonial',sky:2,k:'h'}).
 
 /* ---------- shared data (sample until the Realcomp IDX feed is connected) ---------- */
 const towns=['Rochester','Rochester Hills','Oakland Twp','Shelby Township','Washington Twp','Lake Orion','Plymouth','Livonia','Northville','Canton'];
+const townSlug={'Rochester':'rochester','Rochester Hills':'rochester-hills','Oakland Twp':'oakland-twp','Shelby Township':'shelby-township','Washington Twp':'washington-twp','Lake Orion':'lake-orion','Plymouth':'plymouth','Livonia':'livonia','Northville':'northville','Canton':'canton'};
 const moreTowns=['Armada','Auburn Hills','Berkley','Birmingham','Bloomfield Hills','Clarkston','Troy','Utica','Sterling Heights','Macomb'];
 const L=[
  {id:1,st:'Walnut Blvd',city:'Rochester',p:529900,bd:4,ba:2.5,sf:2410,t:'House',ours:1,k:'colonial'},
@@ -126,6 +127,7 @@ if($('#grid')){
   let set='all';
   const q=new URLSearchParams(location.search);
   [['area','#fArea'],['max','#fMax'],['beds','#fBeds']].forEach(([k,s])=>{if(q.get(k))$(s).value=q.get(k)});
+  if($('#grid').dataset.area){const a=$('#grid').dataset.area;if(![...$('#fArea').options].some(o=>o.value===a))$('#fArea').insertAdjacentHTML('beforeend',`<option value="${esc(a)}">${esc(a)}</option>`);$('#fArea').value=a}
   const render=()=>{
     const a=$('#fArea').value,ty=$('#fType').value,mx=+$('#fMax').value||Infinity,b=+$('#fBeds').value||0;
     const rows=L.filter(x=>(set==='all'||x.ours)&&(!a||x.city===a)&&(!ty||x.t===ty)&&x.p<=mx&&(x.t==='Land'||x.bd>=b));
@@ -196,7 +198,7 @@ if($('#calc')){
 
 /* ---------- communities ---------- */
 if($('#comms')){
-  $('#comms').innerHTML=towns.map((c,i)=>`<a class="cm" href="buy.html?area=${encodeURIComponent(c)}">${scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`).join('');
+  $('#comms').innerHTML=towns.map((c,i)=>`<a class="cm" href="community-${townSlug[c]}.html">${scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`).join('');
   $('#more').innerHTML='<span class="mut">More communities:</span>'+moreTowns.map(c=>`<a href="buy.html?area=${encodeURIComponent(c)}">${esc(c)}</a>`).join('');
 }
 

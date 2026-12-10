@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "rochester",
+  "name": "Rochester",
+  "county": "Oakland County",
+  "seed": 100,
+  "about": [
+   "Rochester is the heart of our team's world, and our office sits right on Main Street. Downtown Rochester is packed with locally owned shops, salons, restaurants and coffee spots, all within a few walkable blocks, and it hosts events nearly every season, from summer concerts to a Christmas parade down Main Street.",
+   "The Paint Creek Trail, Michigan's first rail-to-trail, starts downtown and winds about nine miles north to Lake Orion along one of the area's best trout streams. The Rochester Riverwalk follows Paint Creek from Municipal Park, with its paved paths, tennis courts and pond, down to the Clinton River Trail.",
+   "Every holiday season, the Big, Bright Light Show wraps the buildings along Main Street in lights. It kicks off with fireworks the Monday before Thanksgiving and stays lit into January. Meadow Brook Hall, Meadow Brook Theatre and Oakland University are just minutes away."
+  ],
+  "schools": "Rochester Community Schools",
+  "highlights": ["Walkable downtown Main Street", "Paint Creek Trail and Rochester Riverwalk", "Big, Bright Light Show", "Rochester Municipal Park"]
+ },
+ {
+  "slug": "rochester-hills",
+  "name": "Rochester Hills",
+  "county": "Oakland County",
+  "seed": 111,
+  "about": [
+   "Rochester Hills wraps around downtown Rochester and gives you quiet neighborhoods with nearly 1,000 acres of parkland close by. Innovation Hills is the newest favorite: 110 acres along the Clinton River with an inclusive playground, water play, boardwalks and ponds.",
+   "Bloomer Park offers some of the most dramatic hills in the area, with wooded trails, mountain biking and a connection to the Clinton River Trail, and Borden Park adds sports fields and trails. Oakland County is also building Clinton River Oaks, a new 235-acre park along 2.5 miles of the Clinton River in Rochester and Rochester Hills.",
+   "Meadow Brook Hall, the 1920s Tudor revival mansion built by Matilda Dodge Wilson, is a local treasure with tours, gardens and a holiday light show. Oakland University and Meadow Brook Theatre are here too, along with easy access to M-59 and shopping along Rochester Road."
+  ],
+  "schools": "Rochester Community Schools (most of the city) and Avondale Schools",
+  "highlights": ["Innovation Hills", "Bloomer Park and the Clinton River Trail", "Meadow Brook Hall", "Oakland University"]
+ },
+ {
+  "slug": "oakland-twp",
+  "name": "Oakland Township",
+  "county": "Oakland County",
+  "seed": 122,
+  "about": [
+   "Oakland Township is where you go for room to breathe: rolling hills, wooded lots, horse properties and a rural feel, just a few minutes north of downtown Rochester. It's a popular choice for buyers who want land or want to build new.",
+   "The township manages over 1,500 acres across 16 parks plus about five miles of the Paint Creek Trail. Bear Creek Nature Park has 107 acres of trails, a playground, a pavilion and a seasonal ice rink, and hosts summer concerts. Cranberry Lake Park includes a historic farm district, and Lost Lake Nature Park has a nature center and kayak launch.",
+   "The Paint Creek Cider Mill is a local landmark, and Stony Creek Metropark and Bald Mountain Recreation Area are both a short drive away."
+  ],
+  "schools": "Rochester Community Schools (most of the township)",
+  "highlights": ["Larger lots and new construction", "Bear Creek Nature Park", "Paint Creek Trail and Cider Mill", "Cranberry Lake Farm"]
+ },
+ {
+  "slug": "shelby-township",
+  "name": "Shelby Township",
+  "county": "Macomb County",
+  "seed": 133,
+  "about": [
+   "Shelby Township blends established neighborhoods with newer subdivisions and plenty to do. The township has nearly 1,200 acres of parks and more than 18 miles of hike and bike trails connecting to the Clinton River and Stony Creek Metropark.",
+   "Stony Creek Metropark covers about 4,000 acres around 500-acre Stony Creek Lake, with beaches, trails, boating and golf. Closer to home, River Bends Park along the Clinton River has mountain bike trails, a 27-hole disc golf course, a trap and archery range and the Burgess-Shadbush Nature Center. Families love the splash pad at Chief Gene Shepherd Park.",
+   "Cherry Creek Golf Club, the 24-mile Macomb Orchard Trail and the shopping and dining along Hall Road (M-59) round it out."
+  ],
+  "schools": "Utica Community Schools, including Eisenhower High School",
+  "highlights": ["Stony Creek Metropark", "River Bends Park", "Macomb Orchard Trail", "Cherry Creek Golf Club"]
+ },
+ {
+  "slug": "washington-twp",
+  "name": "Washington Township",
+  "county": "Macomb County",
+  "seed": 144,
+  "about": [
+   "Washington Township in northwestern Macomb County is known for rolling hills, apple orchards, golf courses and newer neighborhoods with more space between homes.",
+   "This is cider mill country. Westview Orchards has been a family farm since 1813 and offers u-pick fruit, a cider mill, a winery and fall festivals, and Big Red Orchard and other farms are close by. The township's history shows in landmarks like the Octagon House, built in the 1850s.",
+   "Stony Creek Metropark sits along the township's southwest edge, and the historic village of Romeo, which is partly in the township, adds a classic small-town downtown."
+  ],
+  "schools": "Romeo Community Schools (most of the township), with parts served by Utica and Rochester schools",
+  "highlights": ["Westview Orchards and cider mills", "Near Stony Creek Metropark", "Historic Octagon House", "Village of Romeo"]
+ },
+ {
+  "slug": "lake-orion",
+  "name": "Lake Orion",
+  "county": "Oakland County",
+  "seed": 155,
+  "about": [
+   "Lake Orion's motto is \"where living is a vacation,\" and it fits. The Village was founded in 1859 on the shore of Lake Orion, and its historic downtown has local shops, restaurants and community events, all walkable from the water.",
+   "The lake is popular for boating and fishing, and downtown has a waterfront park plus small parks like Children's Park along the creek. The Paint Creek Trail ends right in downtown Lake Orion, and the Polly Ann Trail connects north to Oxford and beyond.",
+   "Bald Mountain Recreation Area covers 4,600 acres of steep hills, trails, inland lakes and trout streams, and Orion Oaks County Park and Indianwood Golf & Country Club are close by."
+  ],
+  "schools": "Lake Orion Community Schools",
+  "highlights": ["Lake living and boating", "Historic downtown village", "Paint Creek and Polly Ann Trails", "Bald Mountain Recreation Area"]
+ },
+ {
+  "slug": "plymouth",
+  "name": "Plymouth",
+  "county": "Wayne County",
+  "seed": 166,
+  "about": [
+   "Plymouth has one of the most charming downtowns in metro Detroit, built around historic Kellogg Park. Tree-lined streets, local restaurants and boutiques make it easy to spend a whole day downtown.",
+   "Kellogg Park hosts events almost all year: the Plymouth Ice Festival in January fills downtown with ice sculptures, Art in the Park brings hundreds of artists in July, the Fall Festival takes over in September, and summer concerts and a Saturday farmers market fill the season in between.",
+   "Hines Park and its trails are close by, and the Old Village neighborhood adds even more character."
+  ],
+  "schools": "Plymouth-Canton Community Schools, home to the Plymouth-Canton Educational Park (three high schools on one campus)",
+  "highlights": ["Kellogg Park and downtown", "Plymouth Ice Festival", "Art in the Park", "Hines Park nearby"]
+ },
+ {
+  "slug": "livonia",
+  "name": "Livonia",
+  "county": "Wayne County",
+  "seed": 177,
+  "about": [
+   "Livonia's motto is \"Families First,\" and the city is known for well-kept neighborhoods, strong city services and a hometown feel, with quick access to I-96, I-275 and the rest of metro Detroit.",
+   "Livonia has the second-most public parks and nature preserves of any Michigan city. Greenmead Historical Park preserves 95 acres of local history, and Hines Park runs along the Rouge River with trails and picnic spots. The Jack E. Kirksey Recreation Center has pools, a climbing wall and fitness programs.",
+   "For shopping, there's Laurel Park Place, Livonia Marketplace and Wonderland Village, and Schoolcraft College is right in town."
+  ],
+  "schools": "Livonia Public Schools and Clarenceville School District",
+  "highlights": ["Many parks and nature preserves", "Greenmead Historical Park", "Hines Park", "Laurel Park Place"]
+ },
+ {
+  "slug": "northville",
+  "name": "Northville",
+  "county": "Wayne and Oakland Counties",
+  "seed": 188,
+  "about": [
+   "Northville is a picture-perfect small town, with a downtown of 19th-century Victorian buildings, more than 150 local businesses and events like the Art in the Sun festival. Look out for the fairy doors hidden around town.",
+   "Mill Race Historical Village preserves Northville's early buildings on land donated by Ford Motor Company in 1972, with a church, schoolhouse, blacksmith shop and gardens.",
+   "Maybury State Park offers nearly 1,000 acres for hiking, biking and horseback riding, and a marked bike path connects town to Maybury and the trails of Hines Park. Twelve Oaks Mall in Novi is just minutes away."
+  ],
+  "schools": "Northville Public Schools",
+  "highlights": ["Victorian downtown", "Mill Race Historical Village", "Maybury State Park", "Bike path to Hines Park"]
+ },
+ {
+  "slug": "canton",
+  "name": "Canton",
+  "county": "Wayne County",
+  "seed": 199,
+  "about": [
+   "Canton offers a wide range of neighborhoods, lots of parks and convenient access to I-275 and the shopping along Ford Road, including Michigan's only IKEA.",
+   "Heritage Park is the community's gathering place, with about 105 acres that hold an amphitheater, a splash pad, sports fields, ponds, the Canton Public Library and the Summit on the Park community center, which has an aquatic center. Golfers have Pheasant Run and Fellows Creek golf clubs.",
+   "Cherry Hill Village adds a walkable, small-town feel and the Village Theater at Cherry Hill, which hosts plays, concerts and art exhibits."
+  ],
+  "schools": "Plymouth-Canton Community Schools (most of Canton), with parts served by Wayne-Westland and Van Buren schools",
+  "highlights": ["Heritage Park and Summit on the Park", "Cherry Hill Village", "Village Theater at Cherry Hill", "Pheasant Run Golf Club"]
+ }
+]

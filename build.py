@@ -94,5 +94,52 @@ def build():
         print("built", f.name)
 
 
+def esc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def build_communities():
+    """One page per community from data/communities.json: about paragraphs first,
+    then the home search filtered to that town."""
+    import json, time
+    v = time.strftime("%Y%m%d%H%M")
+    for c in json.loads((ROOT / "data" / "communities.json").read_text()):
+        paras = "".join(f"<p>{esc(t)}</p>" for t in c["about"])
+        hl = "".join(f"<li>{esc(h)}</li>" for h in c["highlights"])
+        body = f"""<section class="phead chead"><div class="wrap">
+  <p class="crumb"><a href="communities.html">Communities</a> / {esc(c["name"])}</p>
+  <h1>{esc(c["name"])}</h1><p class="mut">{esc(c["county"])}, Michigan</p>
+</div></section>
+<section class="band" style="padding-top:36px"><div class="wrap cabout">
+  <div class="cpar">{paras}</div>
+  <aside class="cfacts2">
+    <div class="pw" data-scene="{c["seed"]},,"></div>
+    <h3>Schools</h3><p class="mut">{esc(c["schools"])}</p>
+    <h3>Highlights</h3><ul>{hl}</ul>
+  </aside>
+</div></section>
+<section class="band" id="buy" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><div><h2>Homes for sale in {esc(c["name"])}</h2><p class="mut" id="count" style="margin-top:8px" aria-live="polite"></p></div><a class="btn" href="buy.html?area={c["name"].replace(" ", "+")}">Open in full search</a></div>
+  <div class="filters">
+    <div hidden><label for="fArea">City</label><select id="fArea"></select></div>
+    <div><label for="fType">Type</label><select id="fType"><option value="">Any type</option><option>House</option><option>Condo</option><option>Land</option></select></div>
+    <div><label for="fMax">Max price</label><select id="fMax"></select></div>
+    <div><label for="fBeds">Beds</label><select id="fBeds"></select></div>
+  </div>
+  <div class="grid" id="grid" data-area="{esc(c["name"])}"></div>
+  <p class="note" style="margin-top:18px">Sample listings for this preview, until the Realcomp IDX feed is connected.</p>
+</div></section>
+<section class="band"><div class="wrap ctarow">
+  <h2>Thinking about {esc(c["name"])}?</h2>
+  <div class="ctabtns"><a class="btn fill" href="listing-alerts.html">Get new listings by email</a><a class="btn ghost" href="contact.html">Talk to an agent</a></div>
+</div></section>"""
+        title = f'{c["name"]}, MI Homes & Community Guide | Stewart Team'
+        desc = f'Living in {c["name"]}, Michigan: parks, downtown, schools and homes for sale.'
+        html = HEAD.format(title=esc(title), description=esc(desc), nav=nav("communities"), v=v) + body + "\n" + FOOT.format(v=v)
+        (ROOT / f'community-{c["slug"]}.html').write_text(html)
+        print("built", f'community-{c["slug"]}.html')
+
+
 if __name__ == "__main__":
     build()
+    build_communities()
