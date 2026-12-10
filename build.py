@@ -134,8 +134,7 @@ def build_agents():
     <p class="crumb"><a href="about.html#team">Our team</a> / {esc(a['name'])}</p>
     <h1>{esc(a['name'])}</h1>
     <p class="arole">{esc(a['role'])}</p>
-    <p class="abio">{esc(a['intro'])}</p>
-    <p class="anote">Full bio coming soon.</p>
+    <div class="abio">{"".join(f"<p>{esc(t)}</p>" for t in a["bio"])}</div>
     <p class="acontact"><a href="tel:{tel}">{esc(a['phone'])}</a><a href="mailto:{a['email']}">{esc(a['email'])}</a></p>
     <div class="ctabtns"><a class="btn fill" href="#agentMsg">Send {esc(a['first'])} a message</a><a class="btn ghost" href="tel:{tel}">Call {esc(a['first'])}</a></div>
     <p class="mut ateam">When you hire one of us, you get all of us: the whole Stewart Team works behind every client.</p>

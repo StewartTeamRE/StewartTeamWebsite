@@ -292,7 +292,8 @@ legend{font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
 .aphoto img{width:100%;height:100%;object-fit:cover;display:block}
 .ainfo h1{font-size:clamp(40px,5.5vw,72px);margin-top:10px}
 .arole{color:var(--lav);font-size:19px;margin-top:10px}
-.abio{font-size:18px;line-height:1.65;margin-top:22px;max-width:56ch}
+.abio{font-size:17px;line-height:1.7;margin-top:22px;max-width:62ch}
+.abio p+p{margin-top:14px}
 .anote{font-size:14px;color:var(--mut);margin-top:8px;font-style:italic}
 .acontact{display:flex;flex-wrap:wrap;gap:6px 26px;margin:22px 0 24px;font-size:17px}
 .ateam{margin-top:22px;font-size:15px;max-width:52ch}

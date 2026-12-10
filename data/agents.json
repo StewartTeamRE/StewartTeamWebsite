@@ -7,7 +7,6 @@
   "phone": "(586) 255-0480",
   "email": "kevin@stewartteam.com",
   "img": "img/kevin.jpg",
-  "intro": "Kevin founded the Stewart Team and leads it from our office on Main Street in downtown Rochester. He has helped buyers and sellers across Oakland and Macomb County for more than 19 years.",
   "reviews": [
    [
     "Aaron Jerome",
@@ -50,7 +49,12 @@
     "Kevin and the team were more than helpful! They helped us get the best possible price for our house! I highly recommend them!"
    ]
   ],
-  "team": []
+  "team": [],
+  "bio": [
+   "The Rochester community has always been home to Kevin. He grew up in Rochester Hills, MI and currently lives in Rochester with his wife Sara, their son Jesse, daughter Lily, and their dog Riggins.",
+   "Kevin founded Stewart Team Real Estate Partners with the belief that real estate is about more than houses—it’s about people and community. With a background in marketing and over two decades of experience in the industry, Kevin leads the team with vision, energy, and a passion for helping clients achieve their goals. Known for his integrity and approachable leadership style, he is committed to creating a brokerage where both clients and agents feel supported, valued, and empowered.",
+   "Kevin is inspired by his father, by the will and passion for greatness, and the desire to create a legacy. Kevin’s hobbies include golf, basketball, Detroit sports, and fitness. His life goal is to change the community around him for the better one person/relationship at a time."
+  ]
  },
  {
   "slug": "molly",
@@ -60,7 +64,6 @@
   "phone": "(248) 408-9684",
   "email": "molly@stewartteam.com",
   "img": "img/molly.jpg",
-  "intro": "Molly is a Senior Sales Partner with the Stewart Team, helping buyers and sellers from our office in downtown Rochester.",
   "reviews": [
    [
     "Chris Atallah",
@@ -87,7 +90,12 @@
     "Molly, Kevin, Adriana and team are awesome people and very professional.  They were helpful throughout the whole process and would use them again.  Thank You guys for a great experience."
    ]
   ],
-  "team": []
+  "team": [],
+  "bio": [
+   "Molly’s roots are grounded in Commerce Township though she’s a current resident of Oakland Township. She’s a proud parent to two energetic sons, Robert and Matthew. Family is at the core of everything she does, and she understands the importance of finding the perfect home for your loved ones.",
+   "Molly brings experience, dedication, and a client-first mindset to every transaction. As Senior Sales Partner, she not only guides buyers and sellers through the process with confidence and care, but also supports and mentors fellow agents on the team. Clients appreciate Molly’s professionalism, strong negotiation skills, and genuine ability to listen—helping them feel at ease through one of life’s biggest decisions.",
+   "Molly is here to bring a fresh perspective and enthusiasm to both your property journey and your shared interests."
+  ]
  },
  {
   "slug": "summar",
@@ -97,7 +105,6 @@
   "phone": "(248) 872-8095",
   "email": "summar@stewartteam.com",
   "img": "img/summar.jpg",
-  "intro": "Summar is a Sales Partner with the Stewart Team, helping buyers and sellers from our office in downtown Rochester.",
   "reviews": [
    [
     "Aaron Jerome",
@@ -120,7 +127,10 @@
     "Kevin and Summar were great to work with! They are knowledgeable, helpful, and made everything super easy!"
    ]
   ],
-  "team": []
+  "team": [],
+  "bio": [
+   "Summar is passionate about connecting with people and making their real estate journey as smooth and enjoyable as possible. Whether working with first-time buyers, growing families, or seasoned investors, she brings enthusiasm, market knowledge, and attention to detail to every transaction. Summar’s approachable personality and tireless dedication make her a trusted partner to her clients."
+  ]
  },
  {
   "slug": "brody",
@@ -130,7 +140,6 @@
   "phone": "(248) 703-2513",
   "email": "brody@stewartteam.com",
   "img": "img/brody.jpg",
-  "intro": "Brody is a Sales Partner with the Stewart Team, helping buyers and sellers from our office in downtown Rochester.",
   "reviews": [],
   "team": [
    [
@@ -149,6 +158,11 @@
     "Adam Miller",
     "The Stewart Team was a well oiled machine who sold my first home and helped me to buy my next home in a very difficult and competitive market.  Their experience and knowledge made the experience as stress free as possible as they guided us along the way."
    ]
+  ],
+  "bio": [
+   "We’re excited to welcome Brody Parker as a Realtor on Stewart Team! He started with us the summer of 2024 as a Sales Intern. Born and raised in Troy, Brody graduated from Rochester Christian University with a degree in Business. With a strong passion for people and a natural drive for success, Brody brings fresh energy and a team-player mindset to everything he does.",
+   "Outside of real estate, he enjoys playing basketball, spending time with family and friends, watching movies, and weightlifting. Brody is always ready to jump in and support the team wherever needed—making him an incredible asset to both our clients and our office.",
+   "Brody thrives on building lasting relationships and guiding clients with honesty and care. As a Sales Partner, he brings energy, clear communication, and a results-driven approach to every deal. Whether helping buyers find their dream home or assisting sellers in maximizing their investment, Brody is committed to creating positive outcomes and experiences for the people he serves."
   ]
  },
  {
@@ -159,7 +173,6 @@
   "phone": "(586) 530-2203",
   "email": "adriana@stewartteam.com",
   "img": "img/adriana.jpg",
-  "intro": "Adriana is the Stewart Team’s Director of Operations. She keeps every deal organized behind the scenes, from paperwork and deadlines to marketing and listing photography, so clients and agents can focus on the move.",
   "reviews": [
    [
     "Chris Atallah",
@@ -171,6 +184,11 @@
    ]
   ],
   "ops": true,
-  "team": []
+  "team": [],
+  "bio": [
+   "Adriana Dostine is the Director of Operations here at the Stewart Team and the ultimate behind-the-scenes systems powerhouse. Originally from Milford and now proudly living in Waterford where she is loving being part of this vibrant community.",
+   "She’s a double-degree graduate from Oakland University, where she earned her Bachelor’s in both Psychology and Computer Science. Adriana brings a unique mix of structure and creativity to the team—making sure everything runs smoothly so our agents and clients can have a stress-free, seamless experience.",
+   "Outside the office, Adriana is a new mom to baby Louis. You’ll find her golfing, bowling, reading, or soaking up sunshine outdoors. She’s passionate about building authentic connections and making people feel seen, supported, and celebrated."
+  ]
  }
 ]
