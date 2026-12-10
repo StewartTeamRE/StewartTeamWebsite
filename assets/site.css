@@ -38,9 +38,10 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .logo b{display:block;font:400 28px Aboreto,serif;letter-spacing:-.04em;color:var(--ink)}
 .logo span{font-size:12px;color:var(--mut)}
 nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-nav a{text-decoration:none;padding:10px 11px;font-size:16px;opacity:.85}
+nav{align-items:center}
+nav a{text-decoration:none;padding:10px 11px;font-size:16px;line-height:1.2;opacity:.85;display:inline-flex;align-items:center;gap:4px}
 .dd{position:relative}
-.ddt span{font-size:11px;margin-left:2px}
+.ddt span{font-size:11px;line-height:1}
 .sub{position:absolute;top:100%;left:0;min-width:200px;background:var(--bg);border:1px solid var(--line);padding:8px 0;display:none;z-index:30}
 .sub a{display:block;padding:10px 16px;opacity:.9}
 .dd:hover .sub,.dd:focus-within .sub{display:block}
