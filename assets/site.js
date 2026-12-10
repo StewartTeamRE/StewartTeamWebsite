@@ -194,12 +194,12 @@ const pageForms={
   alertForm:f=>({form:'Listing alert signup',name:(val(f,'#aFirst')+' '+val(f,'#aLast')).trim(),email:val(f,'#aEmail'),phone:val(f,'#aPhone'),message:val(f,'#aNotes'),details:['Towns: '+([...[...f.querySelectorAll('[name=town]:checked')].map(i=>i.value),...(val(f,'#aOther')?[val(f,'#aOther')]:[])].join(', ')||'Any'),'Price: '+f.querySelector('#aMin').selectedOptions[0].text+' to '+f.querySelector('#aMax').selectedOptions[0].text,'Beds: '+f.querySelector('#aBeds').selectedOptions[0].text,'Baths: '+f.querySelector('#aBaths').selectedOptions[0].text,'Type: '+val(f,'#aType'),'Emails: '+val(f,'#aFreq')].join('. ')}),
 };
 const thanks={
-  valForm:['Thank you!','An agent will prepare your custom market analysis and reach out soon.','Request another home value'],
-  ctForm:['Message sent!','The right agent will reach out to you shortly.','Send another message'],
-  alertForm:["You're all set!","Your listing alert is set up. One of our agents will reach out soon to learn more about what you're looking for, then new listings that match will start coming to your inbox.",'Set up another alert']};
+  valForm:['Thank you{n}!','An agent will prepare your custom market analysis and reach out soon.','Request another home value'],
+  ctForm:['Thanks{n}, your message is on its way!','The right agent will reach out to you shortly.','Send another message'],
+  alertForm:["You're all set{n}!","Your listing alert is set up. One of our agents will reach out soon to learn more about what you're looking for, then new listings that match will start coming to your inbox.",'Set up another alert']};
 function confirmBox(f,id,name){const [h,p,again]=thanks[id];
   const box=document.createElement('div');box.className='confirm';box.setAttribute('role','status');box.tabIndex=-1;
-  box.innerHTML=`<span class="ck" aria-hidden="true">✓</span><h3>${esc(h)}${name?' '+esc(name.split(' ')[0])+'.':''}</h3><p class="mut">${esc(p)}</p><button class="btn ghost" type="button">${esc(again)}</button>`;
+  box.innerHTML=`<span class="ck" aria-hidden="true">✓</span><h3>${esc(h.replace('{n}',name?', '+name.split(' ')[0]:''))}</h3><p class="mut">${esc(p)}</p><button class="btn ghost" type="button">${esc(again)}</button>`;
   f.hidden=true;f.after(box);box.focus();
   box.querySelector('button').addEventListener('click',()=>{box.remove();f.hidden=false;f.reset();(f.querySelector('input:not(.hp)')||f).focus()})}
 Object.entries(pageForms).forEach(([id,build])=>{const f=document.getElementById(id);if(!f)return;
