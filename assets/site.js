@@ -74,13 +74,6 @@ const L=[
  {id:11,st:'Gunn Rd',city:'Oakland Twp',p:325000,bd:0,ba:0,sf:0,ac:5.1,t:'Land',ours:1,k:'land'},
  {id:12,st:'Northville Rd',city:'Northville',p:569000,bd:4,ba:3,sf:2780,t:'House',ours:0,k:'colonial'}
 ];
-/* sample open houses: listing id, date, time */
-const OH=[
- {id:1,d:'2026-12-05',t:'1:00 – 3:00 PM'},
- {id:5,d:'2026-12-06',t:'12:00 – 2:00 PM'},
- {id:9,d:'2026-12-12',t:'11:00 AM – 1:00 PM'},
- {id:3,d:'2026-12-13',t:'1:00 – 3:00 PM'}
-];
 const opt=(a,blank)=>`<option value="">${blank}</option>`+a.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
 const prices=[[300000,'$300k'],[400000,'$400k'],[500000,'$500k'],[700000,'$700k'],[1000000,'$1M']];
 const beds=[[1,'1+'],[2,'2+'],[3,'3+'],[4,'4+'],[5,'5+']];
@@ -138,21 +131,59 @@ if($('#grid')){
   ['#fArea','#fType','#fMax','#fBeds'].forEach(s=>$(s).addEventListener('change',render));
 }
 
-/* ---------- open houses ---------- */
-const ohDate=d=>new Date(d+'T12:00:00');
-const ohCard=o=>{const x=L.find(z=>z.id===o.id),dt=ohDate(o.d);
+/* ---------- open houses: loaded from data/open-houses.json ----------
+   That file is refreshed from the Realcomp MLS by scripts/fetch_open_houses.py
+   (run on a schedule by GitHub Actions). Until the feed is connected it holds sample data. */
+let OHD=[];
+const ohWhen=o=>{const s=new Date(o.start),e=new Date(o.end),f=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(':00','');return f(s)+' – '+f(e)};
+const ohDay=o=>new Date(o.start).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const ohPic=(o,k)=>o.photo?`<img src="${esc(o.photo)}" alt="${esc(o.address)}" loading="lazy">`:scene(o.seed||7,{kind:o.style||undefined,k:k+o.id});
+const ohCard=(o,i)=>{const dt=new Date(o.start);
   return `<article class="oh"><div class="ohdate"><span>${dt.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${dt.getDate()}</b><span>${dt.toLocaleDateString('en-US',{month:'short'})}</span></div>
-  <button class="lc ohpic" type="button" data-id="${x.id}" aria-label="View ${esc(x.st)}"><div class="pw">${art(x,'o')}</div></button>
-  <div class="ohb"><p class="ohtime">${esc(o.t)}</p><div class="pr">${money(x.p)}</div><p>${esc(x.st)}, ${esc(x.city)}</p>
-  <p class="meta mut">${x.bd} bd · ${x.ba} ba · ${x.sf.toLocaleString()} sq ft</p>
-  <button class="btn fill rsvp" type="button" data-oh="${OH.indexOf(o)}">RSVP</button></div></article>`};
-if($('#ohList'))$('#ohList').innerHTML=OH.map(ohCard).join('');
-if($('#ohTeaser'))$('#ohTeaser').innerHTML=OH.slice(0,3).map(ohCard).join('');
-document.addEventListener('click',e=>{const b=e.target.closest('.rsvp');if(!b)return;
-  const o=OH[+b.dataset.oh],x=L.find(z=>z.id===o.id),dt=ohDate(o.d);
-  openModal(`<div class="pw">${art(x,'r')}</div><div class="b"><button class="x" type="button" aria-label="Close" id="cl">×</button>
-  <p class="ohtime">${dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} · ${esc(o.t)}</p>
-  <h3 id="mdTitle">Open house: ${esc(x.st)}, ${esc(x.city)}</h3>
+  <div class="pw ohpw">${ohPic(o,'o')}${o.ours?'<span class="tag">Stewart Team listing</span>':''}</div>
+  <div class="ohb"><p class="ohtime">${esc(ohWhen(o))}</p><div class="pr">${money(o.price)}</div><p>${esc(o.address)}, ${esc(o.city)}</p>
+  <p class="meta mut">${o.beds?`${o.beds} bd · ${o.baths} ba · ${Number(o.sqft||0).toLocaleString()} sq ft`:'&nbsp;'}</p>
+  ${o.office?`<p class="note">Listed by ${esc(o.office)}</p>`:''}
+  <div class="ohbtns"><button class="btn fill rsvp" type="button" data-oh="${i}">RSVP</button><button class="btn ghost ics" type="button" data-oh="${i}">Add to calendar</button></div></div></article>`};
+function ohRender(){
+  const list=$('#ohList');
+  if(list){
+    const when=$('#ohWhen').value,city=$('#ohCity').value,mx=+$('#ohMax').value||Infinity,bd=+$('#ohBeds').value||0,ours=$('#ohOurs').checked;
+    const now=new Date(),day=now.getDay(),sat=new Date(now);sat.setHours(0,0,0,0);sat.setDate(sat.getDate()+((6-day+7)%7));
+    const wkEnd=new Date(sat);wkEnd.setDate(sat.getDate()+2);const in7=new Date(now);in7.setDate(now.getDate()+7);
+    const rows=OHD.map((o,i)=>[o,i]).filter(([o])=>{const s=new Date(o.start);
+      if(when==='weekend'&&!(s>=sat&&s<wkEnd||(day===0&&s.toDateString()===now.toDateString())))return false;
+      if(when==='week'&&s>in7)return false;
+      return (!city||o.city===city)&&o.price<=mx&&(o.beds||0)>=bd&&(!ours||o.ours)});
+    $('#ohCount').textContent=rows.length+(rows.length===1?' open house':' open houses');
+    if(!rows.length){list.innerHTML=`<div class="empty"><p>No open houses match those filters.</p><p class="note" style="margin-top:6px">Try another date range or city, or get open house notices by email.</p><a class="btn" href="listing-alerts.html" style="margin-top:14px">Create a listing alert</a></div>`;return}
+    const groups={};rows.forEach(r=>{const k=ohDay(r[0]);(groups[k]=groups[k]||[]).push(r)});
+    list.innerHTML=Object.entries(groups).map(([d,rs])=>`<section class="ohday"><h2 class="ohdh">${esc(d)}</h2><div class="ohgrid">${rs.map(([o,i])=>ohCard(o,i)).join('')}</div></section>`).join('');
+  }
+  if($('#ohTeaser'))$('#ohTeaser').innerHTML=OHD.slice(0,3).map((o,i)=>ohCard(o,i)).join('');
+}
+if($('#ohList')||$('#ohTeaser')){
+  fetch('data/open-houses.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+    const now=Date.now();
+    OHD=(d.items||[]).filter(o=>new Date(o.end).getTime()>now).sort((a,b)=>new Date(a.start)-new Date(b.start));
+    if($('#ohCity'))$('#ohCity').innerHTML=opt([...new Set(OHD.map(o=>o.city))].sort().map(c=>[c,c]),'Any city');
+    if($('#ohMax'))$('#ohMax').innerHTML=opt(prices,'No max');
+    if($('#ohBeds'))$('#ohBeds').innerHTML=opt(beds,'Any');
+    if($('#ohUpdated'))$('#ohUpdated').textContent=(d.sample?'Sample open houses for this preview. ':'')+'Updated '+new Date(d.updated).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(d.source?' from '+d.source:'')+'.';
+    ohRender();
+  }).catch(()=>{if($('#ohList'))$('#ohList').innerHTML='<div class="empty"><p>Open houses could not be loaded right now. Please call us at (248) 759-5474.</p></div>'});
+  $$('#ohFilters select,#ohFilters input').forEach(el=>el.addEventListener('change',ohRender));
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.ics');
+  if(c){const o=OHD[+c.dataset.oh],f=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Stewart Team//Open Houses//EN','BEGIN:VEVENT','UID:oh-'+o.id+'@stewartteam.com','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(o.start),'DTEND:'+f(o.end),'SUMMARY:Open house: '+o.address,'LOCATION:'+o.address+', '+o.city+', MI','DESCRIPTION:Questions? Stewart Team Real Estate Partners (248) 759-5474','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='open-house.ics';document.body.appendChild(a);a.click();a.remove();return}
+  const b=e.target.closest('.rsvp');if(!b)return;
+  const o=OHD[+b.dataset.oh];
+  openModal(`<div class="pw">${ohPic(o,'r')}</div><div class="b"><button class="x" type="button" aria-label="Close" id="cl">×</button>
+  <p class="ohtime">${esc(ohDay(o))} · ${esc(ohWhen(o))}</p>
+  <h3 id="mdTitle">Open house: ${esc(o.address)}, ${esc(o.city)}</h3>
   <form class="form" id="rsvpForm" style="margin-top:4px">
    <div class="full"><label for="rName">Name</label><input id="rName" required autocomplete="name"></div>
    <div><label for="rEmail">Email</label><input id="rEmail" type="email" required autocomplete="email"></div>
@@ -160,7 +191,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.rsvp');if(!b)re
    <div><label for="rGuests">Guests</label><select id="rGuests"><option>Just me</option><option>2</option><option>3</option><option>4+</option></select></div>
    <div><label for="rAgent">Working with an agent?</label><select id="rAgent"><option>No</option><option>Yes</option></select></div>
    <div class="full"><button class="btn fill" type="submit" style="width:100%">Save my spot</button></div>
-  </form><p class="note">Sample open house for this preview.</p></div>`,'#rName');
+  </form></div>`,'#rName');
   $('#rsvpForm').addEventListener('submit',ev=>{ev.preventDefault();closeModal();toast('Preview only: on the live site this RSVP creates a cold lead in the lead CRM and sends a reminder before the open house.')});
 });
 
