@@ -19,7 +19,7 @@ MENU = [
     ("sell", "Sell", "sell.html", [("What's my home worth?", "sell.html"), ("Why list with us", "sell.html#listing")]),
     ("new", "New Construction", "new-construction.html", []),
     ("communities", "Communities", "communities.html", []),
-    ("about", "About", "about.html", [("Mission & values", "about.html"), ("Our team", "team.html"), ("Reviews", "reviews.html")]),
+    ("about", "About", "about.html", [("Mission & values", "about.html"), ("Our team", "about.html#team"), ("Reviews", "about.html#reviews")]),
     ("contact", "Contact", "contact.html", []),
 ]
 
@@ -69,7 +69,7 @@ FOOT = """</main>
     <div><img src="img/logo-white.png" alt="Stewart Team Real Estate Partners" width="900" height="221" style="width:220px;height:auto"><p style="margin-top:14px;font-size:15px">405 S Main St, Rochester, MI 48307<br>(248) 759-5474<br>kevin@stewartteam.com</p></div>
     <div><h4>Buy</h4><a href="buy.html">Search homes</a><a href="open-houses.html">Open houses</a><a href="listing-alerts.html">Listing alerts</a><a href="mortgage-calculator.html">Mortgage calculator</a></div>
     <div><h4>Sell &amp; build</h4><a href="sell.html">Home valuation</a><a href="sell.html#listing">Why list with us</a><a href="new-construction.html">New construction</a><a href="communities.html">Communities</a></div>
-    <div><h4>About</h4><a href="about.html">Mission &amp; values</a><a href="team.html">Our team</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a><a href="https://www.instagram.com/stewartteamrealestatepartners/">Instagram</a></div>
+    <div><h4>About</h4><a href="about.html">Mission &amp; values</a><a href="about.html#team">Our team</a><a href="about.html#reviews">Reviews</a><a href="contact.html">Contact</a><a href="https://www.instagram.com/stewartteamrealestatepartners/">Instagram</a></div>
   </div>
   <div class="legal"><span>© Stewart Team Real Estate Partners 2026. All rights reserved.</span><span><a href="privacy.html" style="display:inline">Privacy policy</a> · Equal Housing Opportunity</span></div>
 </footer>
