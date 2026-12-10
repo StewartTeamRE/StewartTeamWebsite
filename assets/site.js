@@ -201,7 +201,7 @@ if($('#comms')){
 }
 
 /* ---------- team ---------- */
-const team=[['Kevin Stewart','Broker & Team Leader','(248) 759-5474','img/kevin.jpg','kevin'],['Molly Winget','Senior Sales Partner','(248) 759-5474','img/molly.jpg','molly'],['Brody Parker','Sales Partner','(248) 759-5474','img/brody.jpg','brody'],['Summar Elia','Sales Partner','(248) 872-8095','img/summar.jpg','summar'],['Adriana Dostine','Director of Operations','(248) 759-5474','img/adriana.jpg','adriana']];
+const team=[['Kevin Stewart','Broker & Owner','(586) 255-0480','img/kevin.jpg','kevin'],['Molly Winget','Senior Sales Partner','(248) 408-9684','img/molly.jpg','molly'],['Brody Parker','Sales Partner','(248) 703-2513','img/brody.jpg','brody'],['Summar Elia','Sales Partner','(248) 872-8095','img/summar.jpg','summar'],['Adriana Dostine','Director of Operations','(586) 530-2203','img/adriana.jpg','adriana']];
 if($('#teamGrid'))$('#teamGrid').innerHTML=team.map(([n,r,p,img,em])=>`<article class="pp"><div class="ph2"><img src="${img}" alt="${esc(n)}" loading="lazy" width="640" height="800"></div><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p><p><a href="tel:${p.replace(/\D/g,'')}">${p}</a><br><a href="mailto:${em}@stewartteam.com">${em}@stewartteam.com</a></p></article>`).join('');
 
 /* ---------- reviews (from Google, Nov 2026) ---------- */
