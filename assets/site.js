@@ -193,11 +193,19 @@ const pageForms={
   ctForm:f=>({form:'Contact form',name:val(f,'#cName'),email:val(f,'#cEmail'),phone:val(f,'#cPhone'),details:'Looking to: '+val(f,'#cHelp'),message:val(f,'#cMsg')}),
   alertForm:f=>({form:'Listing alert signup',name:(val(f,'#aFirst')+' '+val(f,'#aLast')).trim(),email:val(f,'#aEmail'),phone:val(f,'#aPhone'),message:val(f,'#aNotes'),details:['Towns: '+([...[...f.querySelectorAll('[name=town]:checked')].map(i=>i.value),...(val(f,'#aOther')?[val(f,'#aOther')]:[])].join(', ')||'Any'),'Price: '+f.querySelector('#aMin').selectedOptions[0].text+' to '+f.querySelector('#aMax').selectedOptions[0].text,'Beds: '+f.querySelector('#aBeds').selectedOptions[0].text,'Baths: '+f.querySelector('#aBaths').selectedOptions[0].text,'Type: '+val(f,'#aType'),'Emails: '+val(f,'#aFreq')].join('. ')}),
 };
-const thanks={valForm:'Thank you! An agent will prepare your market analysis and reach out soon.',ctForm:'Thank you! The right agent will reach out shortly.',alertForm:'You are all set! New listings that match will come to your inbox.'};
+const thanks={
+  valForm:['Thank you!','An agent will prepare your custom market analysis and reach out soon.','Request another home value'],
+  ctForm:['Message sent!','The right agent will reach out to you shortly.','Send another message'],
+  alertForm:["You're all set!","Your listing alert is set up. One of our agents will reach out soon to learn more about what you're looking for, then new listings that match will start coming to your inbox.",'Set up another alert']};
+function confirmBox(f,id,name){const [h,p,again]=thanks[id];
+  const box=document.createElement('div');box.className='confirm';box.setAttribute('role','status');box.tabIndex=-1;
+  box.innerHTML=`<span class="ck" aria-hidden="true">✓</span><h3>${esc(h)}${name?' '+esc(name.split(' ')[0])+'.':''}</h3><p class="mut">${esc(p)}</p><button class="btn ghost" type="button">${esc(again)}</button>`;
+  f.hidden=true;f.after(box);box.focus();
+  box.querySelector('button').addEventListener('click',()=>{box.remove();f.hidden=false;f.reset();(f.querySelector('input:not(.hp)')||f).focus()})}
 Object.entries(pageForms).forEach(([id,build])=>{const f=document.getElementById(id);if(!f)return;
   const btn=f.querySelector('button[type=submit]');if(btn&&!f.querySelector('[name=consent]'))btn.closest('div').insertAdjacentHTML('beforebegin',CONSENT_HTML);
   f.addEventListener('submit',e=>{e.preventDefault();sendLead(f,build(f),(ok,preview)=>{
-    if(ok){f.reset();toast(preview?'Preview mode: this form is not sent yet.':thanks[id])}else toast('Sorry, something went wrong. Please call us at (248) 759-5474.')})})});
+    if(ok){if(preview){f.reset();toast('Preview mode: this form is not sent yet.')}else{const nm=(build(f).name||'');confirmBox(f,id,nm)}}else toast('Sorry, something went wrong. Please call us at (248) 759-5474.')})})});
 
 /* listing alerts: town chips */
 if($('#aTowns'))$('#aTowns').innerHTML=[...towns,...moreTowns].map((c,i)=>`<label class="chip"><input type="checkbox" name="town" value="${esc(c)}"${i<2?' checked':''}><span>${esc(c)}</span></label>`).join('');

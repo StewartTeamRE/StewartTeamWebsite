@@ -264,3 +264,10 @@ legend{font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
 .legaltext h2{font-size:clamp(24px,2.6vw,32px);margin:36px 0 12px}
 .legaltext p,.legaltext li{color:var(--mut)}
 .legaltext ul{padding-left:20px;display:grid;gap:6px}
+/* form confirmation */
+.confirm{border:1px solid var(--line);background:var(--bg2);padding:clamp(24px,4vw,44px);display:grid;gap:14px;justify-items:start;align-content:start}
+.confirm:focus{outline:none}
+.confirm .ck{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--lav);color:#fff;font-size:26px}
+.confirm h3{font-size:clamp(26px,3vw,36px)}
+.confirm p{max-width:52ch}
+.light .confirm{background:#fff;border-color:#e3dce6}
