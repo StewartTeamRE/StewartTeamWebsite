@@ -71,7 +71,7 @@ FOOT = """</main>
     <div><h4>Sell &amp; build</h4><a href="sell.html">Home valuation</a><a href="sell.html#listing">Why list with us</a><a href="new-construction.html">New construction</a><a href="communities.html">Communities</a></div>
     <div><h4>About</h4><a href="about.html">Mission &amp; values</a><a href="team.html">Our team</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a><a href="https://www.instagram.com/stewartteamrealestatepartners/">Instagram</a></div>
   </div>
-  <div class="legal"><span>© Stewart Team Real Estate Partners 2026. All rights reserved.</span><span>Privacy policy · Equal Housing Opportunity</span></div>
+  <div class="legal"><span>© Stewart Team Real Estate Partners 2026. All rights reserved.</span><span><a href="privacy.html" style="display:inline">Privacy policy</a> · Equal Housing Opportunity</span></div>
 </footer>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdTitle"><div class="md" id="md"></div></div>
 <div class="toast" id="toast" role="status"></div>

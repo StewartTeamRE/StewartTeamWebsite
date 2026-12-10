@@ -6,6 +6,21 @@ const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 
+/* ---------- leads: every form posts here (Google Apps Script web app -> "Website Leads" sheet + email) ----------
+   Paste the web app URL from scripts/leads-apps-script.gs below. While it is empty, forms run in preview mode. */
+const LEADS_URL='';
+const CONSENT_HTML='<div class="full"><label class="chk"><input type="checkbox" name="consent" value="yes"><span>I agree to receive calls and texts from Stewart Team Real Estate Partners about my request. Message and data rates may apply. Reply STOP to opt out.</span></label></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">';
+const val=(f,sel)=>{const el=f.querySelector(sel);return el?el.value.trim():''};
+function sendLead(f,lead,done){
+  const data=Object.assign({page:location.href,website:val(f,'.hp'),consent:!!(f.querySelector('[name=consent]')||{}).checked},lead);
+  const btn=f.querySelector('button[type=submit]');
+  if(!LEADS_URL){done(true,true);return}
+  if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='Sending…'}
+  fetch(LEADS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+   .then(()=>done(true,false)).catch(()=>done(false,false))
+   .finally(()=>{if(btn){btn.disabled=false;btn.textContent=btn.dataset.t}});
+}
+
 /* ---------- mobile menu ---------- */
 const mb=$('.menuBtn');
 if(mb)mb.addEventListener('click',()=>{const h=$('header'),o=h.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
@@ -113,9 +128,12 @@ function openL(id){
    <div class="full"><label for="lName">Name</label><input id="lName" required autocomplete="name"></div>
    <div><label for="lEmail">Email</label><input id="lEmail" type="email" required autocomplete="email"></div>
    <div><label for="lPhone">Phone</label><input id="lPhone" type="tel" autocomplete="tel"></div>
+   ${CONSENT_HTML}
    <div class="full"><button class="btn fill" type="submit" style="width:100%">Request a private showing</button></div>
   </form><p class="note">Sample listing for this preview.</p></div>`);
-  $('#leadForm').addEventListener('submit',e=>{e.preventDefault();closeModal();toast('Preview only: on the live site this creates a cold lead in the lead CRM with this home attached.')});
+  $('#leadForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+    sendLead(f,{form:'Private showing request',name:val(f,'#lName'),email:val(f,'#lEmail'),phone:val(f,'#lPhone'),property:`${x.st}, ${x.city} (${money(x.p)})`,details:'Asked for a private showing'},(ok,preview)=>{
+      if(ok){closeModal();toast(preview?'Preview mode: this request is not sent yet.':'Thank you! An agent will reach out shortly to set up your showing.')}else toast('Sorry, something went wrong. Please call us at (248) 759-5474.')})});
 }
 document.addEventListener('click',e=>{const c=e.target.closest('.lc');if(c)openL(+c.dataset.id)});
 
@@ -161,14 +179,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('.rsvp');if(!b)re
    <div><label for="rPhone">Phone</label><input id="rPhone" type="tel" autocomplete="tel"></div>
    <div><label for="rGuests">Guests</label><select id="rGuests"><option>Just me</option><option>2</option><option>3</option><option>4+</option></select></div>
    <div><label for="rAgent">Working with an agent?</label><select id="rAgent"><option>No</option><option>Yes</option></select></div>
+   ${CONSENT_HTML}
    <div class="full"><button class="btn fill" type="submit" style="width:100%">Save my spot</button></div>
   </form><p class="note">Sample open house for this preview.</p></div>`,'#rName');
-  $('#rsvpForm').addEventListener('submit',ev=>{ev.preventDefault();closeModal();toast('Preview only: on the live site this RSVP creates a cold lead in the lead CRM and sends a reminder before the open house.')});
+  $('#rsvpForm').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
+    sendLead(f,{form:'Open house RSVP',name:val(f,'#rName'),email:val(f,'#rEmail'),phone:val(f,'#rPhone'),property:`${x.st}, ${x.city}`,details:`${dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}, ${o.t}. Guests: ${val(f,'#rGuests')}. Working with an agent: ${val(f,'#rAgent')}`},(ok,preview)=>{
+      if(ok){closeModal();toast(preview?'Preview mode: this RSVP is not sent yet.':'You are on the list! We will see you at the open house.')}else toast('Sorry, something went wrong. Please call us at (248) 759-5474.')})});
 });
 
-/* ---------- forms (front end only for now) ---------- */
-const forms={valForm:'a seller lead in the lead CRM and assigns an agent to prepare the market analysis.',ctForm:'a cold lead in the lead CRM and notifies the team inbox.',alertForm:'a cold lead in the lead CRM with these search settings and starts emailing new matches.'};
-Object.entries(forms).forEach(([id,msg])=>{const f=document.getElementById(id);if(f)f.addEventListener('submit',e=>{e.preventDefault();f.reset();toast('Preview only: on the live site this creates '+msg)})});
+/* ---------- page forms ---------- */
+const pageForms={
+  valForm:f=>({form:'Home value request',name:val(f,'#vName'),email:val(f,'#vEmail'),phone:val(f,'#vPhone'),property:val(f,'#vAddr'),details:'Planning to sell: '+val(f,'#vWhen')}),
+  ctForm:f=>({form:'Contact form',name:val(f,'#cName'),email:val(f,'#cEmail'),phone:val(f,'#cPhone'),details:'Looking to: '+val(f,'#cHelp'),message:val(f,'#cMsg')}),
+  alertForm:f=>({form:'Listing alert signup',name:val(f,'#aName'),email:val(f,'#aEmail'),phone:val(f,'#aPhone'),details:['Towns: '+([...f.querySelectorAll('[name=town]:checked')].map(i=>i.value).join(', ')||'Any'),'Price: '+(f.querySelector('#aMin').selectedOptions[0].text)+' to '+(f.querySelector('#aMax').selectedOptions[0].text),'Beds: '+f.querySelector('#aBeds').selectedOptions[0].text,'Type: '+val(f,'#aType'),'Emails: '+val(f,'#aFreq')].join('. ')})
+};
+const thanks={valForm:'Thank you! An agent will prepare your market analysis and reach out soon.',ctForm:'Thank you! The right agent will reach out shortly.',alertForm:'You are all set! New listings that match will come to your inbox.'};
+Object.entries(pageForms).forEach(([id,build])=>{const f=document.getElementById(id);if(!f)return;
+  const btn=f.querySelector('button[type=submit]');if(btn&&!f.querySelector('[name=consent]'))btn.closest('div').insertAdjacentHTML('beforebegin',CONSENT_HTML);
+  f.addEventListener('submit',e=>{e.preventDefault();sendLead(f,build(f),(ok,preview)=>{
+    if(ok){f.reset();toast(preview?'Preview mode: this form is not sent yet.':thanks[id])}else toast('Sorry, something went wrong. Please call us at (248) 759-5474.')})})});
 
 /* listing alerts: town chips */
 if($('#aTowns'))$('#aTowns').innerHTML=[...towns,...moreTowns].map((c,i)=>`<label class="chip"><input type="checkbox" name="town" value="${esc(c)}"${i<2?' checked':''}><span>${esc(c)}</span></label>`).join('');

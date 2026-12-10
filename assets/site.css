@@ -254,3 +254,13 @@ legend{font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
 .cfacts2 h3{font-size:20px;margin-top:10px}
 .cfacts2 ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:4px}
 @media(max-width:760px){.cabout{grid-template-columns:minmax(0,1fr)}.cfacts2{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}
+/* form consent + spam trap */
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--mut);cursor:pointer;margin:0}
+.chk input{width:18px;height:18px;min-height:0;margin:2px 0 0;padding:0;flex:none;accent-color:var(--lav)}
+.light .chk{color:#5d5560}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+/* privacy page */
+.legaltext{max-width:72ch}
+.legaltext h2{font-size:clamp(24px,2.6vw,32px);margin:36px 0 12px}
+.legaltext p,.legaltext li{color:var(--mut)}
+.legaltext ul{padding-left:20px;display:grid;gap:6px}
