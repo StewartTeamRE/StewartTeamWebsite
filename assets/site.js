@@ -244,7 +244,7 @@ if($('#comms')){
     if($('#more'))$('#more').innerHTML=moreTowns.map((c,i)=>tile(c,i+10,by[slug(c)])).join('');
   };
   draw();
-  fetch('data/communities.json').then(r=>r.json()).then(D=>{
+  fetch('data/communities.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
     const by={};D.forEach(d=>by[d.slug]=d.photo);draw(by);
     if($('#credits'))$('#credits').innerHTML='Town photos via Wikimedia Commons: '+D.filter(d=>d.photo).map(d=>`${esc(d.name)} by <a href="${esc(d.photo.source)}">${esc(d.photo.artist)}</a> (${esc(d.photo.license)})`).join('; ')+'.';
   }).catch(()=>{});
