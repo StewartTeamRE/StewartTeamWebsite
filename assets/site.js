@@ -240,8 +240,7 @@ if($('#comms')){
   const slug=c=>townSlug[c]||c.toLowerCase().replace(/ /g,'-');
   const tile=(c,i,ph)=>`<a class="cm" href="community-${slug(c)}.html">${ph?`<img src="${esc(ph.url)}" alt="${esc(ph.alt)}" loading="lazy">`:scene(100+i*11,{k:'t'+i})}<span>${esc(c)}</span></a>`;
   const draw=(by={})=>{
-    $('#comms').innerHTML=towns.map((c,i)=>tile(c,i,by[slug(c)])).join('');
-    if($('#more'))$('#more').innerHTML=moreTowns.map((c,i)=>tile(c,i+10,by[slug(c)])).join('');
+    $('#comms').innerHTML=[...towns,...moreTowns].map((c,i)=>tile(c,i,by[slug(c)])).join('');
   };
   draw();
   fetch('data/communities.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
