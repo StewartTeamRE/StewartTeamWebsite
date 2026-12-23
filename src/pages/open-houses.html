@@ -1,9 +1,29 @@
 title: Open Houses | Stewart Team
 nav: buy
-description: Upcoming open houses around Greater Rochester, Michigan.
+description: Every upcoming open house around Metro Detroit and Michigan, with filters for city, price, beds and baths.
 ---
-<section class="phead"><div class="wrap"><h1>Open houses</h1><p class="mut">Upcoming open houses on Stewart Team listings. RSVP and we will save you a spot and send a reminder.</p></div></section>
+<section class="phead"><div class="wrap"><h1>Open houses</h1><p class="mut">Every open house on the MLS, not just ours. Pick a weekend, filter for what you're looking for, and RSVP. We'll send a reminder, and one of our agents is happy to meet you there.</p></div></section>
 <section class="band" style="padding-top:28px"><div class="wrap">
-  <div class="ohgrid" id="ohList"></div>
-  <p class="note" style="margin-top:18px">Sample open houses for this preview. Once the Realcomp IDX feed is connected, every open house in the area can show here automatically.</p>
+  <div class="head">
+    <div><p class="mut" id="ohCount" aria-live="polite"></p></div>
+    <div class="tabs" id="ohWhen" role="group" aria-label="When">
+      <button type="button" data-when="weekend" aria-pressed="true">This weekend</button>
+      <button type="button" data-when="week" aria-pressed="false">Next 7 days</button>
+      <button type="button" data-when="all" aria-pressed="false">All upcoming</button>
+    </div>
+  </div>
+  <div class="filters ohfilters">
+    <div><label for="oArea">City</label><select id="oArea"></select></div>
+    <div><label for="oMin">Min price</label><select id="oMin"></select></div>
+    <div><label for="oMax">Max price</label><select id="oMax"></select></div>
+    <div><label for="oBeds">Beds</label><select id="oBeds"></select></div>
+    <div><label for="oBaths">Baths</label><select id="oBaths"></select></div>
+    <div><label for="oType">Type</label><select id="oType"><option value="">Any type</option><option>House</option><option>Condo</option></select></div>
+  </div>
+  <div class="ohopts">
+    <label class="chk"><input type="checkbox" id="oOurs"><span>Stewart Team listings only</span></label>
+    <button class="linkbtn" type="button" id="oReset">Clear filters</button>
+  </div>
+  <div id="ohList"></div>
+  <p class="note" style="margin-top:18px">Sample open houses for this preview. Once the Realcomp IDX feed is connected, every open house from every brokerage shows here automatically.</p>
 </div></section>

@@ -306,3 +306,14 @@ legend{font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
 .pp h3 a{color:inherit;text-decoration:none}.pp h3 a:hover{color:var(--lav)}
 .pp .ppmore{font-size:14px;display:inline-block;margin-top:6px}
 @media(max-width:760px){.agent{grid-template-columns:minmax(0,1fr)}.aphoto{max-width:380px}}
+/* open houses page: filters and day groups */
+.ohfilters{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:18px}
+.ohopts{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.ohopts .chk{margin:0}
+.linkbtn{background:none;border:0;color:var(--mut);font:300 15px 'Public Sans',sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.linkbtn:hover{color:var(--ink)}
+.ohday{font:400 clamp(22px,2.4vw,28px)/1.2 Aboreto,serif;margin:36px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#ohList>.ohday:first-child{margin-top:0}
+.courtesy{font-size:13px;color:var(--mut)}
+@media(max-width:1000px){.ohfilters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ohfilters{grid-template-columns:1fr 1fr}}

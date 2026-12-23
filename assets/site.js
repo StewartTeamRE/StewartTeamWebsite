@@ -88,15 +88,34 @@ const L=[
  {id:9,st:'Main St',city:'Rochester',p:449000,bd:2,ba:2.5,sf:1720,t:'Condo',ours:1,k:'modern'},
  {id:10,st:'Orion Rd',city:'Oakland Twp',p:725000,bd:4,ba:3.5,sf:3480,t:'House',ours:0,k:'colonial'},
  {id:11,st:'Gunn Rd',city:'Oakland Twp',p:325000,bd:0,ba:0,sf:0,ac:5.1,t:'Land',ours:1,k:'land'},
- {id:12,st:'Northville Rd',city:'Northville',p:569000,bd:4,ba:3,sf:2780,t:'House',ours:0,k:'colonial'}
+ {id:12,st:'Northville Rd',city:'Northville',p:569000,bd:4,ba:3,sf:2780,t:'House',ours:0,k:'colonial'},
+ {id:13,st:'Livernois Rd',city:'Troy',p:499900,bd:4,ba:2.5,sf:2350,t:'House',ours:0,k:'colonial'},
+ {id:14,st:'Adams Rd',city:'Bloomfield Hills',p:1249000,bd:5,ba:5.5,sf:5200,t:'House',ours:0,k:'modern'},
+ {id:15,st:'Sashabaw Rd',city:'Clarkston',p:415000,bd:3,ba:2,sf:1950,t:'House',ours:0,k:'ranch'},
+ {id:16,st:'Van Dyke Ave',city:'Sterling Heights',p:299900,bd:3,ba:1.5,sf:1420,t:'House',ours:0,k:'ranch'},
+ {id:17,st:'Maple Rd',city:'Birmingham',p:689000,bd:3,ba:3,sf:2100,t:'Condo',ours:0,k:'modern'},
+ {id:18,st:'Ann Arbor Trl',city:'Plymouth',p:539000,bd:4,ba:2.5,sf:2480,t:'House',ours:0,k:'colonial'},
+ {id:19,st:'Lapeer Rd',city:'Lake Orion',p:365000,bd:3,ba:2,sf:1760,t:'House',ours:0,k:'ranch'},
+ {id:20,st:'Haggerty Rd',city:'Canton',p:259900,bd:2,ba:2,sf:1240,t:'Condo',ours:0,k:'modern'},
+ {id:21,st:'26 Mile Rd',city:'Macomb',p:579900,bd:4,ba:3.5,sf:3100,t:'House',ours:0,k:'colonial'},
+ {id:22,st:'Auburn Rd',city:'Rochester Hills',p:339000,bd:3,ba:2,sf:1580,t:'House',ours:0,k:'ranch'}
 ];
-/* sample open houses: listing id, date, time */
+/* listing brokerage, shown on every listing as the MLS requires. Samples until the Realcomp feed is live. */
+L.forEach(x=>x.office=x.ours?'Stewart Team Real Estate Partners':'another brokerage (sample)');
+/* sample open houses: listing id, days from today, time.
+   Dates are set relative to today so the preview always has open houses this weekend.
+   On the live site this list comes from the Realcomp feed: every open house from every brokerage. */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today0=(()=>{const d=new Date();d.setHours(12,0,0,0);return d})();
+const dayPlus=n=>{const d=new Date(today0);d.setDate(d.getDate()+n);return d};
+const toSat=(6-today0.getDay()+7)%7; /* days until Saturday (0 when today is Saturday) */
+const wkSat=today0.getDay()===0?-1:toSat, wkSun=wkSat+1;
+function startMin(t){const m=t.match(/(\d+):(\d+)\s*(AM|PM)?/);const ap=m[3]||(t.match(/AM|PM/)||['PM'])[0];return (+m[1]%12+(ap==='PM'?12:0))*60+ +m[2]}
 const OH=[
- {id:1,d:'2026-12-05',t:'1:00 – 3:00 PM'},
- {id:5,d:'2026-12-06',t:'12:00 – 2:00 PM'},
- {id:9,d:'2026-12-12',t:'11:00 AM – 1:00 PM'},
- {id:3,d:'2026-12-13',t:'1:00 – 3:00 PM'}
-];
+ [1,wkSat,'1:00 – 3:00 PM'],[13,wkSat,'11:00 AM – 1:00 PM'],[15,wkSat,'12:00 – 2:00 PM'],[17,wkSat,'2:00 – 4:00 PM'],
+ [21,wkSat,'1:00 – 3:00 PM'],[5,wkSun,'12:00 – 2:00 PM'],[14,wkSun,'1:00 – 4:00 PM'],[19,wkSun,'11:00 AM – 1:00 PM'],[22,wkSun,'2:00 – 4:00 PM'],
+ [2,wkSun,'1:00 – 3:00 PM'],[16,wkSat+7,'1:00 – 3:00 PM'],[18,wkSat+7,'12:00 – 2:00 PM'],[9,wkSat+7,'11:00 AM – 1:00 PM'],[20,wkSun+7,'1:00 – 3:00 PM'],[10,wkSun+7,'12:00 – 2:00 PM'],[3,wkSun+7,'1:00 – 3:00 PM']
+].filter(([,n])=>n>=0).map(([id,n,t])=>({id,d:ymd(dayPlus(n)),t,n})).sort((a,b)=>a.d.localeCompare(b.d)||startMin(a.t)-startMin(b.t));
 const opt=(a,blank)=>`<option value="">${blank}</option>`+a.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
 const prices=[[300000,'$300k'],[400000,'$400k'],[500000,'$500k'],[700000,'$700k'],[1000000,'$1M']];
 const beds=[[1,'1+'],[2,'2+'],[3,'3+'],[4,'4+'],[5,'5+']];
@@ -165,9 +184,40 @@ const ohCard=o=>{const x=L.find(z=>z.id===o.id),dt=ohDate(o.d);
   <button class="lc ohpic" type="button" data-id="${x.id}" aria-label="View ${esc(x.st)}"><div class="pw">${art(x,'o')}</div></button>
   <div class="ohb"><p class="ohtime">${esc(o.t)}</p><div class="pr">${money(x.p)}</div><p>${esc(x.st)}, ${esc(x.city)}</p>
   <p class="meta mut">${x.bd} bd · ${x.ba} ba · ${x.sf.toLocaleString()} sq ft</p>
+  <p class="courtesy">${x.ours?'Listed by Stewart Team':'Listing courtesy of '+esc(x.office)}</p>
   <button class="btn fill rsvp" type="button" data-oh="${OH.indexOf(o)}">RSVP</button></div></article>`};
-if($('#ohList'))$('#ohList').innerHTML=OH.map(ohCard).join('');
 if($('#ohTeaser'))$('#ohTeaser').innerHTML=OH.slice(0,3).map(ohCard).join('');
+if($('#ohList')){
+  /* open houses page: every open house in the MLS, filtered by when, where, price, size and type */
+  fill('#oArea',opt([...new Set(OH.map(o=>L.find(z=>z.id===o.id).city))].sort().map(c=>[c,c]),'Any city'));
+  fill('#oMin',opt([[200000,'$200k'],[300000,'$300k'],[400000,'$400k'],[500000,'$500k'],[700000,'$700k']],'No min'));
+  fill('#oMax',opt(prices,'No max'));
+  fill('#oBeds',opt(beds,'Any'));
+  fill('#oBaths',opt([[1,'1+'],[2,'2+'],[3,'3+'],[4,'4+']],'Any'));
+  let when='weekend';
+  const q=new URLSearchParams(location.search);
+  [['area','#oArea'],['min','#oMin'],['max','#oMax'],['beds','#oBeds'],['baths','#oBaths'],['type','#oType']].forEach(([k,s])=>{if(q.get(k))$(s).value=q.get(k)});
+  if(q.get('ours'))$('#oOurs').checked=true;
+  if(['weekend','week','all'].includes(q.get('when')))when=q.get('when');
+  const dayHead=d=>{const dt=ohDate(d),n=Math.round((dt-today0)/864e5);
+    const lbl=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    return n===0?'Today, '+lbl.split(', ')[1]:n===1?'Tomorrow, '+lbl.split(', ')[1]:lbl};
+  const render=()=>{
+    const a=$('#oArea').value,mn=+$('#oMin').value||0,mx=+$('#oMax').value||Infinity,b=+$('#oBeds').value||0,ba=+$('#oBaths').value||0,ty=$('#oType').value,ours=$('#oOurs').checked;
+    const rows=OH.filter(o=>{const x=L.find(z=>z.id===o.id);
+      return (when==='all'||(when==='week'?o.n<=7:o.n<=wkSun))&&(!a||x.city===a)&&x.p>=mn&&x.p<=mx&&x.bd>=b&&x.ba>=ba&&(!ty||x.t===ty)&&(!ours||x.ours)});
+    const days=[...new Set(rows.map(o=>o.d))];
+    $('#ohList').innerHTML=rows.length?days.map(d=>`<h2 class="ohday">${esc(dayHead(d))}</h2><div class="ohgrid">${rows.filter(o=>o.d===d).map(ohCard).join('')}</div>`).join('')
+      :`<div class="empty"><p>No open houses match those filters${when==='weekend'?' this weekend':''}.</p>${when!=='all'?'<button class="btn" type="button" id="ohAll" style="margin-top:14px">See all upcoming open houses</button>':''}<p class="note" style="margin-top:14px">Or set up a listing alert and we'll email you new homes that match.</p><a class="btn" href="listing-alerts.html" style="margin-top:10px">Create a listing alert</a></div>`;
+    $('#ohCount').textContent=rows.length+(rows.length===1?' open house':' open houses')+(when==='weekend'?' this weekend':when==='week'?' in the next 7 days':' coming up');
+    $$('#ohWhen button').forEach(z=>z.setAttribute('aria-pressed',z.dataset.when===when));
+    const all=$('#ohAll');if(all)all.addEventListener('click',()=>{when='all';render()});
+  };
+  render();
+  $$('#ohWhen button').forEach(bt=>bt.addEventListener('click',()=>{when=bt.dataset.when;render()}));
+  ['#oArea','#oMin','#oMax','#oBeds','#oBaths','#oType','#oOurs'].forEach(s=>$(s).addEventListener('change',render));
+  $('#oReset').addEventListener('click',()=>{['#oArea','#oMin','#oMax','#oBeds','#oBaths','#oType'].forEach(s=>$(s).value='');$('#oOurs').checked=false;render()});
+}
 document.addEventListener('click',e=>{const b=e.target.closest('.rsvp');if(!b)return;
   const o=OH[+b.dataset.oh],x=L.find(z=>z.id===o.id),dt=ohDate(o.d);
   openModal(`<div class="pw">${art(x,'r')}</div><div class="b"><button class="x" type="button" aria-label="Close" id="cl">×</button>
